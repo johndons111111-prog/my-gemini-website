@@ -3092,5 +3092,28 @@
       initFirebase();
     });
   </script>
+  <script type="module">
+  // Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js";
+  // TODO: Add SDKs for Firebase products that you want to use
+  // https://firebase.google.com/docs/web/setup#available-libraries
+
+  // Your web app's Firebase configuration
+  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+  const firebaseConfig = {
+    apiKey: "AIzaSyByT3z15eTHvS4Pa7el74rUsMeg1NmRVT4",
+    authDomain: "segz-videoz.firebaseapp.com",
+    projectId: "segz-videoz",
+    storageBucket: "segz-videoz.firebasestorage.app",
+    messagingSenderId: "588938819249",
+    appId: "1:588938819249:web:ba08026a14f8ebb6219490",
+    measurementId: "G-EJLH4QE6BX"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  const analytics = getAnalytics(app);
+</script>
 </body>
 </html>
