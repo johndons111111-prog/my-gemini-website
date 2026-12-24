@@ -1,0 +1,3096 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SEGZ VIDEOS</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts for Admin Video Font Selector -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Courier+Prime:wght@400;700&family=Inter:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&family=Playfair+Display:wght@600;700;800&family=Poppins:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#050505',
+            surface: '#0d0d0d',
+            card: '#141414',
+            elevated: '#1b1b1b',
+            stroke: '#262626',
+            brand: '#e50914',
+            brandHover: '#ff1e2d',
+            telegram: '#0088cc',
+            telegramHover: '#229ED9',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      background-color: #050505;
+      color: #f5f5f5;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0d0d0d; }
+    ::-webkit-scrollbar-thumb { background: #262626; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #e50914; }
+    .poster-1 { background: linear-gradient(135deg, #2b0910 0%, #7f1d1d 45%, #111111 100%); }
+    .poster-2 { background: linear-gradient(135deg, #1a0b12 0%, #991b1b 50%, #09090b 100%); }
+    .poster-3 { background: linear-gradient(135deg, #0d0d0d 0%, #b91c1c 55%, #1f0a0c 100%); }
+    .poster-4 { background: linear-gradient(135deg, #1f0a14 0%, #be123c 50%, #0a0a0a 100%); }
+    .poster-5 { background: linear-gradient(135deg, #14090a 0%, #dc2626 48%, #0d0d0d 100%); }
+    .poster-6 { background: linear-gradient(135deg, #23080b 0%, #9f1239 52%, #0a0a0a 100%); }
+
+    /* Pre-Roll 5-Second Unskippable Ad Overlay */
+    .preroll-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 16px;
+      background: linear-gradient(135deg, rgba(11, 11, 11, 0.96) 0%, rgba(28, 6, 8, 0.96) 50%, rgba(5, 5, 5, 0.98) 100%);
+      overflow: hidden;
+    }
+    .preroll-overlay.hidden { display: none; }
+    .btn-skip-ad {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 9999px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(5, 5, 5, 0.9);
+      color: #d4d4d4;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: not-allowed;
+      opacity: 0.78;
+      transition: all 0.2s ease;
+    }
+    .btn-skip-ad.ready {
+      background: #e50914;
+      border-color: #ff1e2d;
+      color: #ffffff;
+      cursor: pointer;
+      opacity: 1;
+      box-shadow: 0 8px 24px rgba(229, 9, 20, 0.45);
+    }
+    .btn-skip-ad.ready:hover {
+      background: #ff1e2d;
+      transform: scale(1.03);
+    }
+    @keyframes prerollShimmer {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(250%); }
+    }
+    .preroll-shimmer {
+      animation: prerollShimmer 2.8s linear infinite;
+    }
+    @keyframes prerollPulseRing {
+      0%, 100% { opacity: 0.45; transform: scale(1); }
+      50% { opacity: 0.9; transform: scale(1.06); }
+    }
+    .preroll-pulse {
+      animation: prerollPulseRing 2.2s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#050505] text-neutral-100 flex flex-col">
+
+  <!-- STICKY HEADER -->
+  <header class="sticky top-0 z-40 bg-[#0d0d0d]/95 backdrop-blur-md border-b border-[#262626]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between gap-3 h-16">
+        <!-- Brand Logo -->
+        <a href="#" id="brand-logo" class="flex items-center gap-2.5 flex-shrink-0 group focus:outline-none" aria-label="SEGZ VIDEOS Home">
+          <div class="w-10 h-10 rounded-xl bg-[#e50914]/15 border border-[#e50914]/40 flex items-center justify-center group-hover:bg-[#e50914]/25 transition-colors">
+            <svg class="w-5 h-5 text-[#ff1e2d]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" opacity="0.9"/>
+              <path d="M10.5 8.2v5.6l4.6-2.8-4.6-2.8z" fill="#ffffff"/>
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <span class="block text-base sm:text-lg font-extrabold tracking-tight text-white">
+              SEGZ <span class="text-[#ff1e2d]">VIDEOS</span>
+            </span>
+            <span id="sync-status-badge" class="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-neutral-400">
+              <span id="sync-status-dot" class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+              <span id="sync-status-text">Connecting...</span>
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Smart Search Bar -->
+        <div class="hidden md:flex flex-1 max-w-xl mx-4">
+          <div class="relative w-full">
+            <svg class="w-4 h-4 text-[#ff1e2d] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+            </svg>
+            <input
+              id="desktop-search-input"
+              type="text"
+              placeholder="Search exact titles or similar tags..."
+              autocomplete="off"
+              aria-label="Search videos"
+              class="w-full pl-10 pr-10 py-2.5 rounded-full bg-[#141414] border border-[#262626] text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-[#e50914] transition-colors"
+            />
+            <button id="desktop-search-clear" type="button" aria-label="Clear search" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-full text-neutral-400 hover:text-white hover:bg-[#262626] transition-colors">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Controls: Admin Button + Admin-Only Upload Button -->
+        <div class="flex items-center gap-2 flex-shrink-0">
+          <button
+            id="admin-auth-btn"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2.5 rounded-full bg-[#141414] hover:bg-[#1b1b1b] border border-[#262626] text-xs font-semibold text-neutral-200 transition-colors"
+          >
+            <svg id="admin-lock-icon" class="w-4 h-4 text-[#ff1e2d]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+            </svg>
+            <svg id="admin-unlock-icon" class="hidden w-4 h-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 11V7a4 4 0 118 0m-4 8v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z" />
+            </svg>
+            <span id="admin-auth-label">Admin</span>
+          </button>
+
+          <button
+            id="open-upload-btn"
+            type="button"
+            class="hidden inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full bg-[#e50914] hover:bg-[#ff1e2d] text-white text-xs sm:text-sm font-semibold shadow-lg shadow-[#e50914]/25 transition-all active:scale-95 flex-shrink-0"
+          >
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M12 4v12m0-12L8 8m4-4l4 4" />
+            </svg>
+            <span class="hidden sm:inline">Upload Video</span>
+            <span class="sm:hidden">Upload</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Smart Search Bar -->
+      <div class="md:hidden pb-3">
+        <div class="relative w-full">
+          <svg class="w-4 h-4 text-[#ff1e2d] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+          </svg>
+          <input
+            id="mobile-search-input"
+            type="text"
+            placeholder="Search exact titles or similar tags..."
+            autocomplete="off"
+            aria-label="Search videos"
+            class="w-full pl-10 pr-10 py-2.5 rounded-full bg-[#141414] border border-[#262626] text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-[#e50914] transition-colors"
+          />
+          <button id="mobile-search-clear" type="button" aria-label="Clear search" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-full text-neutral-400 hover:text-white hover:bg-[#262626] transition-colors">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 space-y-6">
+
+    <!-- TELEGRAM INVITE BANNER -->
+    <section id="tg-banner-wrapper" aria-label="Telegram channel invitation">
+      <div id="tg-banner" class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#141414] via-[#1b1b1b] to-[#141414] border border-[#262626] p-4 sm:p-5 shadow-xl">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-start sm:items-center gap-3.5 min-w-0">
+            <div class="w-11 h-11 rounded-xl bg-[#0088cc]/15 border border-[#0088cc]/40 flex items-center justify-center flex-shrink-0">
+              <svg class="w-5 h-5 text-[#229ED9]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <h2 id="tg-banner-title" class="text-sm sm:text-base font-bold text-white leading-snug">
+                Join Our Official Telegram Channel!
+              </h2>
+              <p id="tg-banner-desc" class="text-xs sm:text-sm text-neutral-400 mt-0.5 leading-relaxed">
+                Get instant alerts when new SEGZ VIDEOS drop, exclusive clips, and community updates.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 flex-shrink-0">
+            <a
+              id="tg-join-link"
+              href="https://t.me/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#0088cc] hover:bg-[#229ED9] text-white text-xs sm:text-sm font-semibold shadow-lg shadow-[#0088cc]/30 transition-all active:scale-95"
+            >
+              <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+              </svg>
+              <span>Join Telegram</span>
+            </a>
+
+            <button
+              id="tg-edit-btn"
+              type="button"
+              title="Edit Telegram banner (Admin only)"
+              aria-label="Edit Telegram banner"
+              class="hidden p-2.5 rounded-full bg-[#141414] hover:bg-[#262626] border border-[#262626] text-neutral-300 hover:text-white transition-colors"
+            >
+              <svg class="w-4 h-4 text-[#ff1e2d]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+              </svg>
+            </button>
+
+            <button
+              id="tg-close-btn"
+              type="button"
+              title="Hide Telegram banner"
+              aria-label="Hide Telegram banner"
+              class="p-2.5 rounded-full bg-[#141414] hover:bg-[#262626] border border-[#262626] text-neutral-400 hover:text-white transition-colors"
+            >
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Restore Pill -->
+      <div id="tg-restore-wrap" class="hidden flex justify-start">
+        <button
+          id="tg-restore-btn"
+          type="button"
+          class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#141414] hover:bg-[#1b1b1b] border border-[#262626] text-xs font-semibold text-neutral-200 transition-colors"
+        >
+          <span class="w-2 h-2 rounded-full bg-[#0088cc]"></span>
+          <span>Show Telegram Invite</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- CATEGORIES BAR -->
+    <section aria-label="Video categories" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+      <div id="category-pills" class="flex items-center gap-2"></div>
+      <button
+        id="open-category-btn"
+        type="button"
+        class="hidden inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#141414] hover:bg-[#1b1b1b] border border-dashed border-[#e50914]/60 text-xs font-semibold text-[#ff1e2d] whitespace-nowrap flex-shrink-0 transition-colors"
+      >
+        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+        </svg>
+        <span>New Category</span>
+      </button>
+    </section>
+
+    <!-- SEARCH STATUS BAR -->
+    <div id="search-status-bar" class="hidden flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 rounded-xl bg-[#141414] border border-[#262626]">
+      <p id="search-status-text" class="text-xs sm:text-sm text-neutral-300"></p>
+      <button id="search-status-clear" type="button" class="px-3.5 py-1.5 rounded-full bg-[#1b1b1b] hover:bg-[#e50914] text-xs font-semibold text-white border border-[#262626] transition-colors">
+        Clear search
+      </button>
+    </div>
+
+    <!-- VIDEO GRID -->
+    <section id="video-gallery-section" aria-label="Video gallery">
+      <div id="video-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+      <!-- Empty State -->
+      <div id="empty-state" class="hidden flex flex-col items-center justify-center text-center py-16 px-4 rounded-2xl bg-[#0d0d0d] border border-[#262626]">
+        <div class="w-14 h-14 rounded-2xl bg-[#e50914]/15 border border-[#e50914]/30 flex items-center justify-center mb-4">
+          <svg class="w-7 h-7 text-[#ff1e2d]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+          </svg>
+        </div>
+        <h3 class="text-base font-bold text-white">No videos found</h3>
+        <p id="empty-state-desc" class="text-xs sm:text-sm text-neutral-400 mt-1 max-w-sm">
+          Try a different search term or category.
+        </p>
+      </div>
+
+      <!-- PAGINATION BAR (10 videos per page) -->
+      <nav id="pagination-bar" aria-label="Video pages" class="hidden mt-8 flex flex-col items-center gap-3">
+        <div class="flex flex-wrap items-center justify-center gap-2">
+          <button id="page-prev-btn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#141414] hover:bg-[#1b1b1b] border border-[#262626] text-xs font-semibold text-neutral-200 disabled:opacity-40 disabled:cursor-not-allowed transition-colors">
+            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+            <span>Previous</span>
+          </button>
+
+          <div id="page-numbers" class="flex flex-wrap items-center justify-center gap-1.5"></div>
+
+          <button id="page-next-btn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#141414] hover:bg-[#1b1b1b] border border-[#262626] text-xs font-semibold text-neutral-200 disabled:opacity-40 disabled:cursor-not-allowed transition-colors">
+            <span>Next</span>
+            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+        <p id="pagination-info" class="text-xs text-neutral-400"></p>
+      </nav>
+
+      <!-- DEDICATED ADVERTISEMENT SLOT -->
+      <div id="adSlotBottom" aria-label="Advertisement" class="mt-8 rounded-2xl bg-[#0d0d0d] border border-[#242424] p-4 sm:p-5">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-[10px] font-bold uppercase tracking-[0.18em] text-neutral-500">ADVERTISEMENT</span>
+          <span class="text-[10px] text-neutral-600">728 &times; 90 Responsive Slot</span>
+        </div>
+        <!-- Insert Google AdSense or custom ad code here -->
+        <div class="w-full min-h-[90px] sm:h-[90px] rounded-xl border border-dashed border-[#2c2c2c] bg-[#141414]/60 px-4 py-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-[#e50914]/15 border border-[#e50914]/30 flex items-center justify-center flex-shrink-0">
+              <svg class="w-5 h-5 text-[#ff1e2d]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z" />
+              </svg>
+            </div>
+            <div>
+              <p class="text-sm font-bold text-white">Your Ad Here &mdash; Responsive Banner Slot</p>
+              <p class="text-xs text-neutral-400">Promote your brand, channel, or sponsor message right below the video pages.</p>
+            </div>
+          </div>
+          <span class="px-3.5 py-1.5 rounded-full bg-[#1b1b1b] border border-[#262626] text-[11px] font-semibold text-neutral-300 flex-shrink-0">Ad Placeholder</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-[#262626] bg-[#0d0d0d] py-5 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-neutral-500">
+      <div class="text-center md:text-left space-y-1">
+        <p>&copy; 2026 <span class="text-white font-semibold">SEGZ</span> <span class="text-[#ff1e2d] font-semibold">VIDEOS</span> &mdash; Real-time shared video showcase.</p>
+        <p>Visitors enjoy read-only streaming. Admin login manages uploads &amp; links.</p>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-2">
+        <button id="legalFooterBtn" type="button" data-legal-tab="about" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#141414] hover:bg-[#1b1b1b] border border-[#262626] hover:border-[#e50914]/60 text-neutral-200 hover:text-white font-semibold transition-colors">
+          <svg class="w-4 h-4 text-[#ff1e2d]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+          </svg>
+          <span>Legal &amp; Info</span>
+        </button>
+        <button type="button" data-legal-tab="privacy" class="px-2.5 py-1.5 rounded-full hover:bg-[#1b1b1b] hover:text-white transition-colors">Privacy</button>
+        <button type="button" data-legal-tab="faq" class="px-2.5 py-1.5 rounded-full hover:bg-[#1b1b1b] hover:text-white transition-colors">FAQ</button>
+        <button type="button" data-legal-tab="terms" class="px-2.5 py-1.5 rounded-full hover:bg-[#1b1b1b] hover:text-white transition-colors">Terms</button>
+        <button type="button" data-legal-tab="contact" class="px-2.5 py-1.5 rounded-full hover:bg-[#1b1b1b] hover:text-white transition-colors">Contact</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- OVERLAY: 18+ AGE VERIFICATION GATE -->
+  <div id="ageGateOverlay" role="dialog" aria-modal="true" aria-labelledby="age-gate-title" class="hidden fixed inset-0 z-[100] bg-black/95 backdrop-blur-md flex items-center justify-center p-4">
+    <!-- Confirm Age State -->
+    <div id="ageGateConfirmCard" class="w-full max-w-md rounded-2xl bg-[#141414] border border-[#262626] shadow-2xl p-6 sm:p-7 text-center space-y-5">
+      <div class="flex flex-col items-center gap-3">
+        <div class="inline-flex items-center gap-2">
+          <div class="w-10 h-10 rounded-xl bg-[#e50914]/15 border border-[#e50914]/40 flex items-center justify-center">
+            <svg class="w-5 h-5 text-[#ff1e2d]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" opacity="0.9"/>
+              <path d="M10.5 8.2v5.6l4.6-2.8-4.6-2.8z" fill="#ffffff"/>
+            </svg>
+          </div>
+          <span class="text-xl font-extrabold tracking-tight text-white">SEGZ <span class="text-[#ff1e2d]">VIDEOS</span></span>
+        </div>
+        <span class="px-3.5 py-1 rounded-full bg-[#e50914] text-white text-xs font-extrabold tracking-widest uppercase shadow-lg shadow-[#e50914]/30">18+</span>
+      </div>
+
+      <div class="space-y-2">
+        <h2 id="age-gate-title" class="text-xl font-bold text-white">Age Verification Required</h2>
+        <p class="text-sm text-neutral-300 leading-relaxed">
+          This website is strictly for adults aged 18 and over. Please confirm your age to continue.
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-2.5 pt-1">
+        <button id="ageGateEnterBtn" type="button" class="w-full py-3 px-5 rounded-full bg-[#e50914] hover:bg-[#ff1e2d] text-white text-sm font-bold shadow-lg shadow-[#e50914]/30 transition-all active:scale-95">
+          I am 18 or older &mdash; Enter
+        </button>
+        <button id="ageGateExitBtn" type="button" class="w-full py-3 px-5 rounded-full bg-[#1b1b1b] hover:bg-[#262626] border border-[#262626] text-neutral-200 text-sm font-semibold transition-colors">
+          I am under 18 &mdash; Exit
+        </button>
+      </div>
+
+      <p class="text-[11px] text-neutral-500">
+        By entering, you confirm that you are legally permitted to view adult content in your jurisdiction.
+      </p>
+    </div>
+
+    <!-- Locked Access Denied State -->
+    <div id="ageGateDeniedCard" class="hidden w-full max-w-md rounded-2xl bg-[#141414] border border-[#e50914]/50 shadow-2xl p-6 sm:p-7 text-center space-y-4">
+      <div class="w-16 h-16 rounded-2xl bg-[#e50914]/15 border border-[#e50914]/40 flex items-center justify-center mx-auto">
+        <svg class="w-8 h-8 text-[#ff1e2d]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636" />
+        </svg>
+      </div>
+      <h2 class="text-xl font-extrabold text-white">Access Denied</h2>
+      <p class="text-sm text-neutral-300 leading-relaxed">
+        You must be 18 years or older to access <span class="text-white font-semibold">SEGZ VIDEOS</span>.
+      </p>
+      <p class="text-xs text-neutral-500">
+        Access to this website has been restricted. Please close this tab or navigate away.
+      </p>
+    </div>
+  </div>
+
+  <!-- MODAL: VIDEO PLAYER + 5-SECOND UNSKIPPABLE PRE-ROLL AD + RELATED -->
+  <div id="player-modal" role="dialog" aria-modal="true" aria-labelledby="player-title" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/85 backdrop-blur-sm">
+    <div id="player-modal-card" class="w-full max-w-3xl max-h-[92vh] overflow-y-auto rounded-2xl bg-[#141414] border border-[#262626] shadow-2xl">
+      <!-- Top Bar -->
+      <div class="flex items-center justify-between px-4 sm:px-5 py-3.5 border-b border-[#262626] sticky top-0 bg-[#141414] z-30">
+        <div class="flex items-center gap-2 min-w-0">
+          <span id="player-category-badge" class="px-2.5 py-0.5 rounded-full bg-[#e50914]/15 border border-[#e50914]/30 text-[11px] font-semibold text-[#ff1e2d] whitespace-nowrap"></span>
+          <span id="player-match-badge" class="hidden px-2.5 py-0.5 rounded-full bg-[#e50914] text-white text-[10px] font-bold uppercase tracking-wide whitespace-nowrap"></span>
+        </div>
+        <button type="button" data-close-modal="player-modal" aria-label="Close player" class="p-1.5 rounded-full text-neutral-400 hover:text-white hover:bg-[#262626] transition-colors flex-shrink-0">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+
+      <!-- Player Stage + Pre-Roll Ad Overlay -->
+      <div class="relative w-full aspect-video bg-black overflow-hidden">
+        <video id="player-video-el" controls playsinline class="w-full h-full object-contain bg-black"></video>
+
+        <!-- Sample / Testing Mode Preview Banner -->
+        <div id="player-sample-banner" class="hidden absolute inset-0 bg-gradient-to-br from-[#2b0910] via-[#141414] to-black flex flex-col items-center justify-center text-center p-6 space-y-3">
+          <div class="w-16 h-16 rounded-2xl bg-[#e50914]/20 border border-[#e50914]/40 flex items-center justify-center">
+            <svg class="w-8 h-8 text-[#ff1e2d]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M8 5v14l11-7z"/>
+            </svg>
+          </div>
+          <p class="text-sm sm:text-base font-bold text-white">Sample Testing Mode Preview</p>
+          <p class="text-xs text-neutral-400 max-w-sm">This starter video demonstrates layout, fonts, voting, pre-roll ads, and related videos. Upload a real video as Admin to stream it here.</p>
+          <button id="sample-finish-btn" type="button" class="mt-2 inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#e50914] hover:bg-[#ff1e2d] text-xs font-bold text-white shadow-lg shadow-[#e50914]/30 transition-colors">
+            <span>Skip / Next Video &rarr;</span>
+          </button>
+        </div>
+
+        <!-- 5-SECOND UNSKIPPABLE PRE-ROLL ADVERTISEMENT OVERLAY -->
+        <div id="prerollOverlay" class="preroll-overlay hidden" aria-live="polite">
+          <!-- Animated Ambient Shimmer -->
+          <div class="pointer-events-none absolute inset-0 overflow-hidden opacity-30">
+            <div class="preroll-shimmer w-1/2 h-full bg-gradient-to-r from-transparent via-[#e50914]/35 to-transparent -skew-x-12"></div>
+          </div>
+
+          <!-- Top Ad Row -->
+          <div class="relative flex items-center justify-between gap-2">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/75 border border-amber-400/50 backdrop-blur-sm">
+              <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+              <span class="text-[10px] sm:text-xs font-extrabold uppercase tracking-wider text-amber-300">Advertisement</span>
+            </div>
+            <span id="prerollStatus" class="text-[11px] font-medium text-neutral-300 bg-black/60 px-2.5 py-1 rounded-full border border-white/10">Ad playing &mdash; skip in 5s</span>
+          </div>
+
+          <!-- Center Sponsored Showcase -->
+          <div class="relative flex flex-col items-center justify-center text-center my-auto py-2 space-y-3">
+            <div class="relative w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-[#e50914]/20 border border-[#e50914]/60 flex items-center justify-center shadow-2xl shadow-[#e50914]/30 preroll-pulse">
+              <svg class="w-8 h-8 sm:w-10 sm:h-10 text-[#ff1e2d]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+              </svg>
+            </div>
+            <div class="space-y-1 max-w-md px-2">
+              <p class="text-[10px] uppercase tracking-[0.22em] text-[#ff1e2d] font-bold">Sponsor Spotlight</p>
+              <h3 class="text-lg sm:text-2xl font-extrabold text-white tracking-tight">Advertise on SEGZ VIDEOS</h3>
+              <p class="text-xs sm:text-sm text-neutral-300 leading-relaxed">
+                Reach engaged viewers every day with high-impact pre-roll video sponsorships.
+              </p>
+            </div>
+            <div class="w-48 sm:w-64 h-1.5 rounded-full bg-white/10 overflow-hidden">
+              <div id="prerollLoopBar" class="h-full w-0 rounded-full bg-gradient-to-r from-amber-400 to-[#ff1e2d] transition-all duration-1000 linear"></div>
+            </div>
+          </div>
+
+          <!-- Bottom Skip Control -->
+          <div class="relative flex items-center justify-between gap-3">
+            <span class="text-[11px] text-neutral-400">Video starts when you click Skip Ad</span>
+            <button id="skipAdBtn" type="button" class="btn-skip-ad" disabled>
+              Skip Ad (5s)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Post-Video Ended / Up Next Banner -->
+      <div id="player-ended-banner" class="hidden mx-4 sm:mx-5 mt-4 p-3.5 rounded-xl bg-[#e50914]/15 border border-[#e50914]/50 flex flex-wrap items-center justify-between gap-3">
+        <div class="min-w-0">
+          <p class="text-[10px] font-bold uppercase tracking-widest text-[#ff1e2d]">Up Next &mdash; Video Finished</p>
+          <p id="player-ended-next-title" class="text-sm font-bold text-white truncate"></p>
+        </div>
+        <div class="flex items-center gap-2 flex-shrink-0">
+          <button id="player-skip-next-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#1b1b1b] hover:bg-[#262626] border border-[#262626] text-xs font-semibold text-white transition-colors">
+            <span>Skip / Next &rarr;</span>
+          </button>
+          <button id="player-ended-play-btn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#e50914] hover:bg-[#ff1e2d] text-xs font-bold text-white shadow shadow-[#e50914]/30 transition-colors">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            <span>Play Next</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Video Details -->
+      <div class="p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+          <div class="min-w-0 space-y-1">
+            <h2 id="player-title" class="text-lg sm:text-2xl font-bold text-white leading-snug"></h2>
+            <p id="player-date" class="text-xs text-neutral-400"></p>
+          </div>
+
+          <!-- Like / Dislike Buttons (Open to All Visitors) -->
+          <div class="flex items-center gap-2 flex-shrink-0">
+            <button id="player-like-btn" type="button" aria-label="Like video" aria-pressed="false" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#1b1b1b] hover:bg-[#262626] border border-[#262626] text-xs font-semibold text-neutral-200 transition-colors">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3" />
+              </svg>
+              <span id="player-like-count">0</span>
+            </button>
+            <button id="player-dislike-btn" type="button" aria-label="Dislike video" aria-pressed="false" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#1b1b1b] hover:bg-[#262626] border border-[#262626] text-xs font-semibold text-neutral-200 transition-colors">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3zm7-13h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17" />
+              </svg>
+              <span id="player-dislike-count">0</span>
+            </button>
+          </div>
+        </div>
+
+        <p id="player-description" class="text-xs sm:text-sm text-neutral-300 leading-relaxed"></p>
+
+        <!-- Admin Actions Bar -->
+        <div id="player-admin-actions" class="hidden flex flex-wrap items-center gap-2 pt-2 border-t border-[#262626]">
+          <button id="player-edit-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#1b1b1b] hover:bg-[#262626] border border-[#262626] text-xs font-semibold text-white transition-colors">
+            <svg class="w-3.5 h-3.5 text-[#ff1e2d]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" /></svg>
+            <span>Edit Video</span>
+          </button>
+          <button id="player-delete-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#1b1b1b] hover:bg-[#e50914] border border-[#262626] text-xs font-semibold text-neutral-200 hover:text-white transition-colors">
+            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+            <span>Delete</span>
+          </button>
+          <div id="player-delete-confirm" class="hidden inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#e50914]/15 border border-[#e50914]/40 text-xs">
+            <span class="text-white font-semibold">Confirm?</span>
+            <button id="player-delete-yes" type="button" class="text-[#ff1e2d] font-bold hover:underline">Yes</button>
+            <button id="player-delete-cancel" type="button" class="text-neutral-300 hover:text-white">No</button>
+          </div>
+        </div>
+
+        <!-- Tags + Admin Inline Tag Editor -->
+        <div class="space-y-2 pt-2 border-t border-[#262626]">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-neutral-400">Tags</span>
+            <button id="player-toggle-tags-btn" type="button" class="hidden text-xs font-semibold text-[#ff1e2d] hover:underline">Edit Tags</button>
+          </div>
+          <div id="player-tags-list" class="flex flex-wrap gap-1.5"></div>
+          <form id="player-tags-form" class="hidden flex items-center gap-2 pt-1">
+            <input id="player-tags-input" type="text" placeholder="comma-separated tags" class="flex-1 px-3.5 py-2 rounded-full bg-[#0d0d0d] border border-[#262626] text-xs text-white placeholder-neutral-500 focus:outline-none focus:border-[#e50914]" />
+            <button type="submit" class="px-4 py-2 rounded-full bg-[#e50914] hover:bg-[#ff1e2d] text-xs font-semibold text-white">Save</button>
+          </form>
+        </div>
+
+        <!-- Always-Visible Related Videos Section -->
+        <section id="playerRelatedSection" aria-label="Related videos" class="pt-4 border-t border-[#262626] rounded-xl transition-all duration-300">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-bold text-white flex items-center gap-2">
+              <span class="w-1.5 h-4 rounded-full bg-[#e50914]"></span>
+              <span>Related Videos</span>
+            </h3>
+            <span id="player-related-count" class="text-xs font-semibold text-neutral-400"></span>
+          </div>
+          <div id="player-related-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: LEGAL PAGES (ABOUT, PRIVACY, FAQ, TERMS, CONTACT) -->
+  <div id="legalModal" role="dialog" aria-modal="true" aria-labelledby="legal-modal-title" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="w-full max-w-2xl max-h-[90vh] flex flex-col rounded-2xl bg-[#141414] border border-[#262626] shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-[#262626] bg-[#141414] flex-shrink-0">
+        <div class="flex items-center gap-2.5">
+          <svg class="w-5 h-5 text-[#ff1e2d]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+          </svg>
+          <h2 id="legal-modal-title" class="text-base font-bold text-white">Legal &amp; Info Pages</h2>
+        </div>
+        <button type="button" data-close-modal="legalModal" aria-label="Close legal pages" class="p-1.5 rounded-full text-neutral-400 hover:text-white hover:bg-[#262626] transition-colors">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+
+      <!-- Tabs Bar -->
+      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar px-5 py-3 border-b border-[#262626] bg-[#0d0d0d] flex-shrink-0">
+        <button type="button" data-legal-switch="about" class="legal-tab-btn px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors">About Us</button>
+        <button type="button" data-legal-switch="privacy" class="legal-tab-btn px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors">Privacy Policy</button>
+        <button type="button" data-legal-switch="faq" class="legal-tab-btn px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors">FAQ</button>
+        <button type="button" data-legal-switch="terms" class="legal-tab-btn px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors">Terms of Use</button>
+        <button type="button" data-legal-switch="contact" class="legal-tab-btn px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors">Contact Us</button>
+      </div>
+
+      <!-- Tab Panels -->
+      <div class="p-5 overflow-y-auto space-y-4 text-xs sm:text-sm text-neutral-300 leading-relaxed flex-1">
+        <div data-legal-panel="about" class="space-y-3">
+          <h3 class="text-base font-bold text-white">About SEGZ VIDEOS</h3>
+          <p><strong class="text-white">SEGZ VIDEOS</strong> is a curated, real-time shared video showcase designed for fast, clean browsing on both mobile and desktop devices.</p>
+          <p>Visitors can explore videos by category, use smart exact-title and fuzzy tag search, vote with likes and dislikes, paginate cleanly through 10 videos per page, and discover related content automatically after watching.</p>
+          <p>All uploads, edits, fonts, categories, and community links are managed exclusively by the site administrator to keep the library organized and up to date in real time.</p>
+        </div>
+
+        <div data-legal-panel="privacy" class="hidden space-y-3">
+          <h3 class="text-base font-bold text-white">Privacy Policy</h3>
+          <p><strong class="text-white">Browser Storage:</strong> We use your browser&rsquo;s <code>localStorage</code> solely to remember your 18+ age verification status (<code>segz_age_verified</code>) and your individual video like/dislike votes (<code>segz_videos_user_votes</code>).</p>
+          <p><strong class="text-white">Real-Time Cloud Sync:</strong> Video metadata, categories, Telegram banner settings, and aggregate like/dislike counts are synchronized using Google Firebase (Authentication, Firestore, and Cloud Storage). Regular visitors browse using anonymous sessions without providing personal details.</p>
+          <p><strong class="text-white">Third-Party Advertising:</strong> Promotional slots (such as <code>#adSlotBottom</code> and pre-roll sponsorships) may display third-party ads subject to the respective ad network&rsquo;s own privacy policies.</p>
+          <p><strong class="text-white">Your Privacy:</strong> We do not sell visitor data or require public account registration to watch videos.</p>
+        </div>
+
+        <div data-legal-panel="faq" class="hidden space-y-3">
+          <h3 class="text-base font-bold text-white">Frequently Asked Questions</h3>
+          <div class="space-y-2.5">
+            <details class="rounded-xl bg-[#0d0d0d] border border-[#262626] p-3.5" open>
+              <summary class="font-semibold text-white cursor-pointer">Why is there an 18+ age verification gate?</summary>
+              <p class="text-neutral-400 mt-2">SEGZ VIDEOS is intended strictly for adults aged 18 and older. Confirming your age ensures responsible access before displaying content.</p>
+            </details>
+            <details class="rounded-xl bg-[#0d0d0d] border border-[#262626] p-3.5">
+              <summary class="font-semibold text-white cursor-pointer">Can visitors upload videos?</summary>
+              <p class="text-neutral-400 mt-2">No. Only the site administrator can upload, edit, or delete videos and manage categories. Visitors have read-only streaming, search, and voting access.</p>
+            </details>
+            <details class="rounded-xl bg-[#0d0d0d] border border-[#262626] p-3.5">
+              <summary class="font-semibold text-white cursor-pointer">How does the 5-second advertisement work?</summary>
+              <p class="text-neutral-400 mt-2">When you open a video, a short sponsored ad appears for 5 seconds before the red Skip Ad button unlocks. Click Skip Ad whenever you are ready to watch the video.</p>
+            </details>
+            <details class="rounded-xl bg-[#0d0d0d] border border-[#262626] p-3.5">
+              <summary class="font-semibold text-white cursor-pointer">How do I report content or contact the owner?</summary>
+              <p class="text-neutral-400 mt-2">Please switch to the <strong class="text-white">Contact Us</strong> tab to email our support address or reach out through the official Telegram channel.</p>
+            </details>
+          </div>
+        </div>
+
+        <div data-legal-panel="terms" class="hidden space-y-3">
+          <h3 class="text-base font-bold text-white">Terms of Use</h3>
+          <p><strong class="text-white">1. Eligibility (18+ Only):</strong> You must be at least 18 years old (or the age of majority in your jurisdiction) to access or use SEGZ VIDEOS.</p>
+          <p><strong class="text-white">2. Read-Only Access:</strong> Visitors are granted a limited, revocable license to browse, search, watch, and vote on videos for personal, non-commercial use.</p>
+          <p><strong class="text-white">3. Admin-Controlled Content:</strong> Only the authorized administrator may upload, modify, or remove videos, categories, and links on the platform.</p>
+          <p><strong class="text-white">4. Intellectual Property:</strong> All branding, layout, and curated media remain the property of their respective owners.</p>
+          <p><strong class="text-white">5. Acceptable Use:</strong> Do not attempt to bypass access controls, disrupt real-time sync, or abuse voting systems.</p>
+        </div>
+
+        <div data-legal-panel="contact" class="hidden space-y-4">
+          <h3 class="text-base font-bold text-white">Contact Us</h3>
+          <p>Have a question, takedown request, sponsorship inquiry, or feedback? Reach out to the SEGZ VIDEOS team using the options below:</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="rounded-xl bg-[#0d0d0d] border border-[#262626] p-4 space-y-1.5">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-neutral-400">Support Email</p>
+              <a href="mailto:support@segzvideos.example" class="text-sm font-semibold text-[#ff1e2d] hover:underline break-all">support@segzvideos.example</a>
+              <p class="text-xs text-neutral-500">Typical response time: 24&ndash;48 hours.</p>
+            </div>
+            <div class="rounded-xl bg-[#0d0d0d] border border-[#262626] p-4 space-y-2">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-neutral-400">Official Telegram</p>
+              <a id="legalContactTgLink" href="https://t.me/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#0088cc] hover:bg-[#229ED9] text-white text-xs font-semibold transition-colors">
+                <span>Join Telegram Channel</span>
+              </a>
+              <p class="text-xs text-neutral-500">Live announcements &amp; updates.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: ADMIN LOGIN -->
+  <div id="admin-modal" role="dialog" aria-modal="true" aria-labelledby="admin-modal-title" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="w-full max-w-sm rounded-2xl bg-[#141414] border border-[#262626] shadow-2xl">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-[#262626]">
+        <div class="flex items-center gap-2">
+          <svg class="w-5 h-5 text-[#ff1e2d]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+          <h2 id="admin-modal-title" class="text-base font-bold text-white">Admin Login</h2>
+        </div>
+        <button type="button" data-close-modal="admin-modal" aria-label="Close admin login" class="p-1.5 rounded-full text-neutral-400 hover:text-white hover:bg-[#262626] transition-colors">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+      <form id="admin-login-form" class="p-5 space-y-4">
+        <p class="text-xs text-neutral-400 leading-relaxed">
+          Sign in with your owner Email &amp; Password to upload videos, edit or delete videos, manage categories, set video fonts, and update the Telegram invite link.
+        </p>
+        <div>
+          <label for="admin-email-input" class="block text-xs font-semibold uppercase tracking-wider text-neutral-400 mb-1.5">Email</label>
+          <input id="admin-email-input" type="email" required placeholder="owner@example.com" class="w-full px-4 py-2.5 rounded-xl bg-[#0d0d0d] border border-[#262626] text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-[#e50914] transition-colors" />
+        </div>
+        <div>
+          <label for="admin-password-input" class="block text-xs font-semibold uppercase tracking-wider text-neutral-400 mb-1.5">Password</label>
+          <input id="admin-password-input" type="password" required placeholder="••••••••" class="w-full px-4 py-2.5 rounded-xl bg-[#0d0d0d] border border-[#262626] text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-[#e50914] transition-colors" />
+        </div>
+        <p id="admin-login-error" class="hidden text-xs font-medium text-[#ff1e2d] bg-[#e50914]/10 border border-[#e50914]/30 rounded-xl px-3.5 py-2"></p>
+        <div class="flex items-center justify-end gap-2 pt-1">
+          <button type="button" data-close-modal="admin-modal" class="px-4 py-2 rounded-full bg-[#1b1b1b] hover:bg-[#262626] text-xs font-semibold text-neutral-200">Cancel</button>
+          <button id="admin-login-submit" type="submit" class="px-5 py-2 rounded-full bg-[#e50914] hover:bg-[#ff1e2d] text-xs font-semibold text-white">Sign In</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: 2-STEP UPLOAD VIDEO (ADMIN ONLY) -->
+  <div id="upload-modal" role="dialog" aria-modal="true" aria-labelledby="upload-modal-title" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="w-full max-w-lg max-h-[92vh] overflow-y-auto rounded-2xl bg-[#141414] border border-[#262626] shadow-2xl">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-[#262626] sticky top-0 bg-[#141414] z-10">
+        <div class="flex items-center gap-2.5">
+          <svg class="w-5 h-5 text-[#ff1e2d]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M12 4v12m0-12L8 8m4-4l4 4" />
+          </svg>
+          <div>
+            <h2 id="upload-modal-title" class="text-base font-bold text-white">Upload Video</h2>
+            <p id="upload-step-indicator" class="text-[11px] font-semibold text-[#ff1e2d]">Step 1 of 2 &bull; Cover Picture (Optional)</p>
+          </div>
+        </div>
+        <button type="button" data-close-modal="upload-modal" aria-label="Close upload modal" class="p-1.5 rounded-full text-neutral-400 hover:text-white hover:bg-[#262626] transition-colors">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+
+      <!-- STEP 1: OPTIONAL COVER PICTURE -->
+      <div id="upload-step-1" class="p-5 space-y-5">
+        <p class="text-xs sm:text-sm text-neutral-300 leading-relaxed">
+          Add a custom cover picture / thumbnail for your video first. Don&rsquo;t have one? Tap <span class="text-white font-semibold">Skip &amp; Upload Video</span> to go straight to uploading your video.
+        </p>
+
+        <div id="cover-drop-zone" class="relative rounded-2xl border-2 border-dashed border-[#262626] hover:border-[#e50914] bg-[#0d0d0d] p-5 text-center transition-colors cursor-pointer">
+          <input id="cover-file-input" type="file" accept="image/*" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" aria-label="Choose cover picture" />
+          <div id="cover-placeholder" class="space-y-2 py-4 pointer-events-none">
+            <div class="w-12 h-12 rounded-xl bg-[#e50914]/15 border border-[#e50914]/30 flex items-center justify-center mx-auto">
+              <svg class="w-6 h-6 text-[#ff1e2d]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <p class="text-sm font-semibold text-white">Tap to choose or drag a cover picture</p>
+            <p class="text-xs text-neutral-500">JPG, PNG, WebP &bull; 16:9 recommended</p>
+          </div>
+          <div id="cover-preview-wrap" class="hidden space-y-2 pointer-events-none">
+            <img id="cover-preview-img" alt="Cover picture preview" class="w-full max-h-52 object-cover rounded-xl border border-[#262626] bg-black mx-auto" />
+            <p id="cover-file-name" class="text-xs font-semibold text-neutral-300 truncate"></p>
+          </div>
+        </div>
+
+        <p id="cover-error" class="hidden text-xs font-medium text-[#ff1e2d] bg-[#e50914]/10 border border-[#e50914]/30 rounded-xl px-3.5 py-2"></p>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <button id="cover-remove-btn" type="button" class="hidden px-3.5 py-2 rounded-full bg-[#1b1b1b] hover:bg-[#262626] text-xs font-semibold text-neutral-300 transition-colors">
+            Remove Picture
+          </button>
+          <div class="flex items-center gap-2 ml-auto">
+            <button id="upload-skip-cover-btn" type="button" class="px-4 py-2.5 rounded-full bg-[#1b1b1b] hover:bg-[#262626] border border-[#262626] text-xs sm:text-sm font-semibold text-white transition-colors">
+              Skip &amp; Upload Video
+            </button>
+            <button id="upload-next-step-btn" type="button" class="px-5 py-2.5 rounded-full bg-[#e50914] hover:bg-[#ff1e2d] text-xs sm:text-sm font-semibold text-white shadow-lg shadow-[#e50914]/25 transition-colors">
+              Next &rarr;
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 2: VIDEO DETAILS, FONT & VIDEO FILE -->
+      <form id="upload-form" class="hidden p-5 space-y-4">
+        <div class="flex items-center justify-between">
+          <button id="upload-back-step-btn" type="button" class="inline-flex items-center gap-1 text-xs font-semibold text-neutral-300 hover:text-white transition-colors">
+            <span>&larr; Back to Cover Picture</span>
+          </button>
+          <span id="cover-status-chip" class="px-2.5 py-0.5 rounded-full bg-[#1b1b1b] border border-[#262626] text-[10px] font-semibold text-neutral-300">Auto-thumbnail</span>
+        </div>
+
+        <div id="drop-zone" class="relative rounded-2xl border-2 border-dashed border-[#262626] hover:border-[#e50914] bg-[#0d0d0d] p-5 text-center transition-colors cursor-pointer">
+          <input id="video-file-input" type="file" accept="video/*" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" aria-label="Choose video file" />
+          <div id="drop-placeholder" class="space-y-2 pointer-events-none">
+            <div class="w-11 h-11 rounded-xl bg-[#e50914]/15 border border-[#e50914]/30 flex items-center justify-center mx-auto">
+              <svg class="w-5 h-5 text-[#ff1e2d]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+              </svg>
+            </div>
+            <p class="text-sm font-semibold text-white">Tap to choose or drag a video here</p>
+            <p class="text-xs text-neutral-500">MP4, WebM, MOV &bull; Works on phone &amp; computer</p>
+          </div>
+          <div id="drop-selected" class="hidden flex items-center gap-3 text-left pointer-events-none">
+            <img id="thumb-preview" alt="Captured thumbnail preview" class="hidden w-20 h-14 object-cover rounded-lg border border-[#262626] flex-shrink-0 bg-black" />
+            <div class="min-w-0 flex-1">
+              <p id="selected-file-name" class="text-sm font-semibold text-white truncate"></p>
+              <p id="selected-file-meta" class="text-xs text-neutral-400 mt-0.5"></p>
+            </div>
+          </div>
+        </div>
+
+        <p id="upload-error" class="hidden text-xs font-medium text-[#ff1e2d] bg-[#e50914]/10 border border-[#e50914]/30 rounded-xl px-3.5 py-2"></p>
+
+        <div>
+          <label for="video-title-input" class="block text-xs font-semibold uppercase tracking-wider text-neutral-400 mb-1.5">Video Title <span class="text-[#ff1e2d]">*</span></label>
+          <input id="video-title-input" type="text" required maxlength="120" placeholder="e.g., Sunset Beach Date" class="w-full px-4 py-2.5 rounded-xl bg-[#0d0d0d] border border-[#262626] text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-[#e50914] transition-colors" />
+        </div>
+
+        <!-- Admin Video Font Selector with Live Preview -->
+        <div>
+          <label for="video-font-select" class="block text-xs font-semibold uppercase tracking-wider text-neutral-400 mb-1.5">Title Font Style</label>
+          <select id="video-font-select" class="w-full px-4 py-2.5 rounded-xl bg-[#0d0d0d] border border-[#262626] text-sm text-white focus:outline-none focus:border-[#e50914] transition-colors">
+            <option value="Inter">Inter &mdash; Modern Sans</option>
+            <option value="Bebas Neue">Bebas Neue &mdash; Bold Display</option>
+            <option value="Playfair Display">Playfair Display &mdash; Elegant Serif</option>
+            <option value="Poppins">Poppins &mdash; Rounded Clean</option>
+            <option value="Oswald">Oswald &mdash; Condensed Strong</option>
+            <option value="Courier Prime">Courier Prime &mdash; Typewriter Mono</option>
+          </select>
+          <div class="mt-2 px-3.5 py-2 rounded-xl bg-[#0d0d0d] border border-[#262626]">
+            <span class="block text-[10px] uppercase tracking-wider text-neutral-500">Live Font Preview</span>
+            <p id="upload-font-preview" class="text-base font-bold text-white truncate mt-0.5" style="font-family: 'Inter', sans-serif;">Your Video Title Preview</p>
+          </div>
+        </div>
+
+        <div>
+          <label for="video-category-select" class="block text-xs font-semibold uppercase tracking-wider text-neutral-400 mb-1.5">Category</label>
+          <select id="video-category-select" class="w-full px-4 py-2.5 rounded-xl bg-[#0d0d0d] border border-[#262626] text-sm text-white focus:outline-none focus:border-[#e50914] transition-colors"></select>
+        </div>
+        <div>
+          <label for="video-tags-input" class="block text-xs font-semibold uppercase tracking-wider text-neutral-400 mb-1.5">Tags <span class="normal-case font-normal text-neutral-500">(comma-separated)</span></label>
+          <input id="video-tags-input" type="text" placeholder="e.g., love, sunset, couple, acoustic" class="w-full px-4 py-2.5 rounded-xl bg-[#0d0d0d] border border-[#262626] text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-[#e50914] transition-colors" />
+        </div>
+        <div>
+          <label for="video-desc-input" class="block text-xs font-semibold uppercase tracking-wider text-neutral-400 mb-1.5">Description <span class="normal-case font-normal text-neutral-500">(optional)</span></label>
+          <textarea id="video-desc-input" rows="2" maxlength="400" placeholder="Write a short description about this video..." class="w-full px-4 py-2.5 rounded-xl bg-[#0d0d0d] border border-[#262626] text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-[#e50914] transition-colors resize-none"></textarea>
+        </div>
+
+        <div id="upload-progress-box" class="hidden rounded-xl bg-[#0d0d0d] border border-[#e50914]/40 p-4 space-y-2.5">
+          <div class="flex items-center justify-between text-xs">
+            <span id="upload-progress-stage" class="font-semibold text-white">Preparing video...</span>
+            <span id="upload-progress-pct" class="font-bold text-[#ff1e2d]">0%</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-[#1b1b1b] overflow-hidden">
+            <div id="upload-progress-bar" class="h-full w-0 rounded-full bg-gradient-to-r from-[#e50914] to-[#ff1e2d] transition-all duration-150"></div>
+          </div>
+          <p class="text-[11px] text-neutral-400">Sending your video... Click <span class="text-white font-semibold">Cancel Sending</span> to abort anytime.</p>
+        </div>
+
+        <div class="flex items-center justify-end gap-2.5 pt-2">
+          <button id="cancel-upload-btn" type="button" data-close-modal="upload-modal" class="px-4 py-2.5 rounded-full bg-[#1b1b1b] hover:bg-[#262626] text-sm font-medium text-neutral-200 transition-colors">Cancel</button>
+          <button id="cancel-sending-btn" type="button" class="hidden px-5 py-2.5 rounded-full bg-[#1b1b1b] hover:bg-[#e50914] border border-[#ff1e2d]/60 text-sm font-semibold text-[#ff1e2d] hover:text-white transition-colors">Cancel Sending</button>
+          <button id="submit-upload-btn" type="submit" class="px-6 py-2.5 rounded-full bg-[#e50914] hover:bg-[#ff1e2d] text-sm font-semibold text-white shadow-lg shadow-[#e50914]/25 transition-colors">Upload Video</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: EDIT VIDEO (ADMIN ONLY) -->
+  <div id="edit-modal" role="dialog" aria-modal="true" aria-labelledby="edit-modal-title" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="w-full max-w-md max-h-[92vh] overflow-y-auto rounded-2xl bg-[#141414] border border-[#262626] shadow-2xl">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-[#262626] sticky top-0 bg-[#141414] z-10">
+        <h2 id="edit-modal-title" class="text-base font-bold text-white">Edit Video</h2>
+        <button type="button" data-close-modal="edit-modal" aria-label="Close edit modal" class="p-1.5 rounded-full text-neutral-400 hover:text-white hover:bg-[#262626] transition-colors">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+      <form id="edit-form" class="p-5 space-y-4">
+        <div>
+          <label for="edit-title-input" class="block text-xs font-semibold uppercase tracking-wider text-neutral-400 mb-1.5">Title</label>
+          <input id="edit-title-input" type="text" required maxlength="120" class="w-full px-4 py-2.5 rounded-xl bg-[#0d0d0d] border border-[#262626] text-sm text-white focus:outline-none focus:border-[#e50914] transition-colors" />
+        </div>
+        <div>
+          <label for="edit-font-select" class="block text-xs font-semibold uppercase tracking-wider text-neutral-400 mb-1.5">Title Font Style</label>
+          <select id="edit-font-select" class="w-full px-4 py-2.5 rounded-xl bg-[#0d0d0d] border border-[#262626] text-sm text-white focus:outline-none focus:border-[#e50914] transition-colors">
+            <option value="Inter">Inter &mdash; Modern Sans</option>
+            <option value="Bebas Neue">Bebas Neue &mdash; Bold Display</option>
+            <option value="Playfair Display">Playfair Display &mdash; Elegant Serif</option>
+            <option value="Poppins">Poppins &mdash; Rounded Clean</option>
+            <option value="Oswald">Oswald &mdash; Condensed Strong</option>
+            <option value="Courier Prime">Courier Prime &mdash; Typewriter Mono</option>
+          </select>
+          <div class="mt-2 px-3.5 py-2 rounded-xl bg-[#0d0d0d] border border-[#262626]">
+            <span class="block text-[10px] uppercase tracking-wider text-neutral-500">Live Font Preview</span>
+            <p id="edit-font-preview" class="text-base font-bold text-white truncate mt-0.5" style="font-family: 'Inter', sans-serif;">Video Title Preview</p>
+          </div>
+        </div>
+        <div>
+          <label for="edit-category-select" class="block text-xs font-semibold uppercase tracking-wider text-neutral-400 mb-1.5">Category</label>
+          <select id="edit-category-select" class="w-full px-4 py-2.5 rounded-xl bg-[#0d0d0d] border border-[#262626] text-sm text-white focus:outline-none focus:border-[#e50914] transition-colors"></select>
+        </div>
+        <div>
+          <label for="edit-tags-input" class="block text-xs font-semibold uppercase tracking-wider text-neutral-400 mb-1.5">Tags <span class="normal-case font-normal text-neutral-500">(comma-separated)</span></label>
+          <input id="edit-tags-input" type="text" class="w-full px-4 py-2.5 rounded-xl bg-[#0d0d0d] border border-[#262626] text-sm text-white focus:outline-none focus:border-[#e50914] transition-colors" />
+        </div>
+        <div>
+          <label for="edit-desc-input" class="block text-xs font-semibold uppercase tracking-wider text-neutral-400 mb-1.5">Description</label>
+          <textarea id="edit-desc-input" rows="3" maxlength="400" class="w-full px-4 py-2.5 rounded-xl bg-[#0d0d0d] border border-[#262626] text-sm text-white focus:outline-none focus:border-[#e50914] transition-colors resize-none"></textarea>
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-1">
+          <button type="button" data-close-modal="edit-modal" class="px-4 py-2 rounded-full bg-[#1b1b1b] hover:bg-[#262626] text-xs font-semibold text-neutral-200 transition-colors">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-full bg-[#e50914] hover:bg-[#ff1e2d] text-xs font-semibold text-white transition-colors">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: NEW CATEGORY (ADMIN ONLY) -->
+  <div id="category-modal" role="dialog" aria-modal="true" aria-labelledby="category-modal-title" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="w-full max-w-sm rounded-2xl bg-[#141414] border border-[#262626] shadow-2xl">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-[#262626]">
+        <h2 id="category-modal-title" class="text-base font-bold text-white">New Category</h2>
+        <button type="button" data-close-modal="category-modal" aria-label="Close category modal" class="p-1.5 rounded-full text-neutral-400 hover:text-white hover:bg-[#262626] transition-colors">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+      <form id="category-form" class="p-5 space-y-4">
+        <div>
+          <label for="new-category-input" class="block text-xs font-semibold uppercase tracking-wider text-neutral-400 mb-1.5">Category Name</label>
+          <input id="new-category-input" type="text" required maxlength="30" placeholder="e.g., Anniversaries" class="w-full px-4 py-2.5 rounded-xl bg-[#0d0d0d] border border-[#262626] text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-[#e50914] transition-colors" />
+        </div>
+        <p id="category-error" class="hidden text-xs font-medium text-[#ff1e2d]"></p>
+        <div class="flex items-center justify-end gap-2">
+          <button type="button" data-close-modal="category-modal" class="px-4 py-2 rounded-full bg-[#1b1b1b] hover:bg-[#262626] text-xs font-semibold text-neutral-200 transition-colors">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-full bg-[#e50914] hover:bg-[#ff1e2d] text-xs font-semibold text-white transition-colors">Add Category</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: EDIT CATEGORY NAME (ADMIN ONLY) -->
+  <div id="editCategoryModal" role="dialog" aria-modal="true" aria-labelledby="edit-category-modal-title" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="w-full max-w-sm rounded-2xl bg-[#141414] border border-[#262626] shadow-2xl">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-[#262626]">
+        <div class="flex items-center gap-2">
+          <svg class="w-4 h-4 text-[#ff1e2d]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+          </svg>
+          <h2 id="edit-category-modal-title" class="text-base font-bold text-white">Edit Category Name</h2>
+        </div>
+        <button type="button" data-close-modal="editCategoryModal" aria-label="Close edit category modal" class="p-1.5 rounded-full text-neutral-400 hover:text-white hover:bg-[#262626] transition-colors">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+      <form id="editCategoryForm" class="p-5 space-y-4">
+        <div>
+          <label for="editCategoryNameInput" class="block text-xs font-semibold uppercase tracking-wider text-neutral-400 mb-1.5">Category Name</label>
+          <input id="editCategoryNameInput" type="text" required maxlength="32" placeholder="Enter new category name" class="w-full px-4 py-2.5 rounded-xl bg-[#0d0d0d] border border-[#262626] text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-[#e50914] transition-colors" />
+        </div>
+        <p id="editCategoryError" class="hidden text-xs font-medium text-[#ff1e2d] bg-[#e50914]/10 border border-[#e50914]/30 rounded-xl px-3.5 py-2"></p>
+        <div class="flex items-center justify-end gap-2">
+          <button type="button" data-close-modal="editCategoryModal" class="px-4 py-2 rounded-full bg-[#1b1b1b] hover:bg-[#262626] text-xs font-semibold text-neutral-200 transition-colors">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-full bg-[#e50914] hover:bg-[#ff1e2d] text-xs font-semibold text-white shadow-lg shadow-[#e50914]/25 transition-colors">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: EDIT TELEGRAM BANNER (ADMIN ONLY) -->
+  <div id="tg-modal" role="dialog" aria-modal="true" aria-labelledby="tg-modal-title" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-2xl bg-[#141414] border border-[#262626] shadow-2xl">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-[#262626]">
+        <div class="flex items-center gap-2">
+          <svg class="w-5 h-5 text-[#229ED9]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+          </svg>
+          <h2 id="tg-modal-title" class="text-base font-bold text-white">Edit Telegram Banner</h2>
+        </div>
+        <button type="button" data-close-modal="tg-modal" aria-label="Close Telegram banner modal" class="p-1.5 rounded-full text-neutral-400 hover:text-white hover:bg-[#262626] transition-colors">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+      <form id="tg-form" class="p-5 space-y-4">
+        <div>
+          <label for="tg-title-input" class="block text-xs font-semibold uppercase tracking-wider text-neutral-400 mb-1.5">Banner Title</label>
+          <input id="tg-title-input" type="text" required maxlength="80" placeholder="Join Our Official Telegram Channel!" class="w-full px-4 py-2.5 rounded-xl bg-[#0d0d0d] border border-[#262626] text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-[#0088cc] transition-colors" />
+        </div>
+        <div>
+          <label for="tg-desc-input" class="block text-xs font-semibold uppercase tracking-wider text-neutral-400 mb-1.5">Description</label>
+          <textarea id="tg-desc-input" rows="2" required maxlength="200" placeholder="Get instant alerts when new SEGZ VIDEOS drop..." class="w-full px-4 py-2.5 rounded-xl bg-[#0d0d0d] border border-[#262626] text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-[#0088cc] transition-colors resize-none"></textarea>
+        </div>
+        <div>
+          <label for="tg-link-input" class="block text-xs font-semibold uppercase tracking-wider text-neutral-400 mb-1.5">Telegram Invite URL</label>
+          <input id="tg-link-input" type="url" required placeholder="https://t.me/yourchannel" class="w-full px-4 py-2.5 rounded-xl bg-[#0d0d0d] border border-[#262626] text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-[#0088cc] transition-colors" />
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-1">
+          <button type="button" data-close-modal="tg-modal" class="px-4 py-2 rounded-full bg-[#1b1b1b] hover:bg-[#262626] text-xs font-semibold text-neutral-200 transition-colors">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-full bg-[#0088cc] hover:bg-[#229ED9] text-xs font-semibold text-white shadow-lg shadow-[#0088cc]/25 transition-colors">Save Banner</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: DELETE VIDEO CONFIRMATION (ADMIN ONLY) -->
+  <div id="delete-modal" role="dialog" aria-modal="true" aria-labelledby="delete-modal-title" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="w-full max-w-sm rounded-2xl bg-[#141414] border border-[#e50914]/40 shadow-2xl p-5 space-y-4">
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-xl bg-[#e50914]/15 border border-[#e50914]/30 flex items-center justify-center flex-shrink-0">
+          <svg class="w-5 h-5 text-[#ff1e2d]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+        </div>
+        <div class="min-w-0">
+          <h2 id="delete-modal-title" class="text-base font-bold text-white">Delete Video?</h2>
+          <p class="text-xs text-neutral-400 mt-1">Are you sure you want to remove <span id="delete-video-name" class="text-white font-semibold"></span>?</p>
+        </div>
+      </div>
+      <div class="flex items-center justify-end gap-2">
+        <button type="button" data-close-modal="delete-modal" class="px-4 py-2 rounded-full bg-[#1b1b1b] hover:bg-[#262626] text-xs font-semibold text-neutral-200 transition-colors">Cancel</button>
+        <button id="confirm-delete-btn" type="button" class="px-4 py-2 rounded-full bg-[#e50914] hover:bg-[#ff1e2d] text-xs font-semibold text-white transition-colors">Delete Video</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" role="status" aria-live="polite" class="pointer-events-none fixed bottom-5 right-5 z-[60] translate-y-4 opacity-0 transition-all duration-200">
+    <div class="flex items-center gap-2.5 px-4 py-3 rounded-xl bg-[#1b1b1b] border border-[#262626] shadow-2xl text-xs sm:text-sm font-medium text-white">
+      <span class="w-2 h-2 rounded-full bg-[#ff1e2d] flex-shrink-0"></span>
+      <span id="toast-text"></span>
+    </div>
+  </div>
+
+  <!-- APPLICATION SCRIPT -->
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js';
+    import {
+      getAuth,
+      signInAnonymously,
+      signInWithCustomToken,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged,
+    } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js';
+    import {
+      getFirestore,
+      doc,
+      setDoc,
+      updateDoc,
+      deleteDoc,
+      onSnapshot,
+      collection,
+      getDocs,
+      increment,
+      serverTimestamp,
+    } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js';
+    import {
+      getStorage,
+      ref as storageRef,
+      uploadBytesResumable,
+      getDownloadURL,
+      deleteObject,
+    } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-storage.js';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      'use strict';
+
+      const appId = typeof __app_id !== 'undefined' ? __app_id : 'segz-videos';
+      let firebaseConfig = null;
+      try {
+        firebaseConfig =
+          typeof __firebase_config !== 'undefined' && __firebase_config
+            ? JSON.parse(__firebase_config)
+            : null;
+      } catch (_err) {
+        firebaseConfig = null;
+      }
+
+      const VIDEOS_PER_PAGE = 10;
+      const VOTES_STORAGE_KEY = 'segz_videos_user_votes';
+      const AGE_STORAGE_KEY = 'segz_age_verified';
+      const CATS_STORAGE_KEY = 'segz_videos_categories';
+      const VIDEOS_STORAGE_KEY = 'segz_videos_list';
+      const TG_STORAGE_KEY = 'segz_videos_telegram';
+
+      const ALLOWED_FONTS = [
+        'Inter',
+        'Bebas Neue',
+        'Playfair Display',
+        'Poppins',
+        'Oswald',
+        'Courier Prime',
+      ];
+
+      function getFontCss(fontName) {
+        const clean = ALLOWED_FONTS.includes(fontName) ? fontName : 'Inter';
+        if (clean === 'Playfair Display') return `'Playfair Display', Georgia, serif`;
+        if (clean === 'Courier Prime') return `'Courier Prime', monospace`;
+        return `'${clean}', 'Inter', sans-serif`;
+      }
+
+      const DEFAULT_CATEGORIES = [
+        'Romance',
+        'Date Night',
+        'Music',
+        'Comedy',
+        'Travel',
+        'Vlog',
+        'Highlights',
+        'Clips',
+      ];
+
+      const DEFAULT_TELEGRAM = {
+        title: 'Join Our Official Telegram Channel!',
+        desc: 'Get instant alerts when new SEGZ VIDEOS drop, exclusive clips, and community updates.',
+        link: 'https://t.me/',
+      };
+
+      const DEFAULT_VIDEOS = [
+        { id: 'sample-1', title: 'Sunset Beach Date', font: 'Playfair Display', category: 'Romance', tags: ['love', 'sunset', 'beach', 'couple'], description: 'Golden hour walk along the shoreline with warm waves and quiet laughter.', date: 'Dec 21, 2026', duration: '3:24', likes: 128, dislikes: 4, thumbnail: '', videoUrl: '', storagePath: '', posterClass: 'poster-1', isSample: true, createdAtMs: 1766300014000 },
+        { id: 'sample-2', title: 'Candlelight Dinner Night', font: 'Inter', category: 'Date Night', tags: ['dinner', 'romantic', 'candles', 'evening'], description: 'A cozy home-cooked dinner setup with soft jazz and glowing candles.', date: 'Dec 20, 2026', duration: '4:12', likes: 94, dislikes: 2, thumbnail: '', videoUrl: '', storagePath: '', posterClass: 'poster-2', isSample: true, createdAtMs: 1766300013000 },
+        { id: 'sample-3', title: 'ACOUSTIC LOVE SONG SESSION', font: 'Bebas Neue', category: 'Music', tags: ['acoustic', 'music', 'guitar', 'love'], description: 'Late-night unplugged guitar cover recorded in a quiet living room.', date: 'Dec 19, 2026', duration: '2:58', likes: 210, dislikes: 6, thumbnail: '', videoUrl: '', storagePath: '', posterClass: 'poster-3', isSample: true, createdAtMs: 1766300012000 },
+        { id: 'sample-4', title: 'Weekend Mountain Getaway', font: 'Poppins', category: 'Travel', tags: ['travel', 'mountains', 'trip', 'nature'], description: 'Scenic drive into the highlands with misty morning coffee views.', date: 'Dec 18, 2026', duration: '6:05', likes: 175, dislikes: 3, thumbnail: '', videoUrl: '', storagePath: '', posterClass: 'poster-4', isSample: true, createdAtMs: 1766300011000 },
+        { id: 'sample-5', title: 'Sunday Morning Coffee Vlog', font: 'Courier Prime', category: 'Vlog', tags: ['coffee', 'morning', 'vlog', 'cozy'], description: 'Slow Sunday routine, fresh pour-over coffee, and favorite playlists.', date: 'Dec 17, 2026', duration: '5:40', likes: 83, dislikes: 5, thumbnail: '', videoUrl: '', storagePath: '', posterClass: 'poster-5', isSample: true, createdAtMs: 1766300010000 },
+        { id: 'sample-6', title: 'Rainy Window Moments', font: 'Playfair Display', category: 'Clips', tags: ['rain', 'aesthetic', 'mood', 'short'], description: 'Short relaxing clip of raindrops falling against warm city lights.', date: 'Dec 16, 2026', duration: '1:18', likes: 142, dislikes: 1, thumbnail: '', videoUrl: '', storagePath: '', posterClass: 'poster-6', isSample: true, createdAtMs: 1766300009000 },
+        { id: 'sample-7', title: 'Couple Cooking Challenge Gone Funny', font: 'Oswald', category: 'Comedy', tags: ['comedy', 'funny', 'cooking', 'couple'], description: 'Blindfolded pasta night turns into nonstop laughter in the kitchen.', date: 'Dec 15, 2026', duration: '7:22', likes: 312, dislikes: 9, thumbnail: '', videoUrl: '', storagePath: '', posterClass: 'poster-2', isSample: true, createdAtMs: 1766300008000 },
+        { id: 'sample-8', title: 'Rooftop City Lights Slow Dance', font: 'Playfair Display', category: 'Romance', tags: ['dance', 'rooftop', 'romance', 'night'], description: 'A quiet slow dance overlooking the glowing skyline after midnight.', date: 'Dec 14, 2026', duration: '2:45', likes: 249, dislikes: 5, thumbnail: '', videoUrl: '', storagePath: '', posterClass: 'poster-4', isSample: true, createdAtMs: 1766300007000 },
+        { id: 'sample-9', title: 'Midnight Piano Ballad', font: 'Inter', category: 'Music', tags: ['piano', 'music', 'ballad', 'chill'], description: 'Soft instrumental piano melody composed for late-night unwinding.', date: 'Dec 13, 2026', duration: '3:51', likes: 164, dislikes: 2, thumbnail: '', videoUrl: '', storagePath: '', posterClass: 'poster-1', isSample: true, createdAtMs: 1766300006000 },
+        { id: 'sample-10', title: 'Best Moments of 2026 Compilation', font: 'Bebas Neue', category: 'Highlights', tags: ['highlights', 'memories', '2026', 'best'], description: 'Our favorite clips, road trips, and spontaneous smiles from the year.', date: 'Dec 12, 2026', duration: '8:14', likes: 405, dislikes: 11, thumbnail: '', videoUrl: '', storagePath: '', posterClass: 'poster-5', isSample: true, createdAtMs: 1766300005000 },
+        { id: 'sample-11', title: 'Coastal Road Trip Highlights', font: 'Poppins', category: 'Travel', tags: ['roadtrip', 'coast', 'ocean', 'travel'], description: 'Windows down along the cliffside highway with endless ocean views.', date: 'Dec 11, 2026', duration: '5:09', likes: 189, dislikes: 4, thumbnail: '', videoUrl: '', storagePath: '', posterClass: 'poster-3', isSample: true, createdAtMs: 1766300004000 },
+        { id: 'sample-12', title: 'Try Not to Laugh: Voice Notes', font: 'Oswald', category: 'Comedy', tags: ['comedy', 'laughs', 'reaction', 'fun'], description: 'Reacting to the funniest old voice notes we ever sent each other.', date: 'Dec 10, 2026', duration: '4:36', likes: 278, dislikes: 7, thumbnail: '', videoUrl: '', storagePath: '', posterClass: 'poster-6', isSample: true, createdAtMs: 1766300003000 },
+        { id: 'sample-13', title: 'Stargazing Picnic Date', font: 'Courier Prime', category: 'Date Night', tags: ['picnic', 'stars', 'date', 'blanket'], description: 'Warm blankets, hot cocoa, and clear night skies away from the city.', date: 'Dec 09, 2026', duration: '3:17', likes: 156, dislikes: 3, thumbnail: '', videoUrl: '', storagePath: '', posterClass: 'poster-1', isSample: true, createdAtMs: 1766300002000 },
+        { id: 'sample-14', title: 'Golden Hour Park Stroll', font: 'Inter', category: 'Highlights', tags: ['goldenhour', 'park', 'walk', 'peaceful'], description: 'Autumn leaves, soft sunlight, and a peaceful evening stroll together.', date: 'Dec 08, 2026', duration: '2:29', likes: 119, dislikes: 2, thumbnail: '', videoUrl: '', storagePath: '', posterClass: 'poster-3', isSample: true, createdAtMs: 1766300001000 },
+      ];
+
+      /* Safe localStorage helpers */
+      function safeGetJson(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (_err) {
+          return fallback;
+        }
+      }
+
+      function safeSetJson(key, value) {
+        try {
+          localStorage.setItem(key, JSON.stringify(value));
+        } catch (_err) {
+          /* ignore */
+        }
+      }
+
+      function escapeHtml(value) {
+        const str = value === null || value === undefined ? '' : String(value);
+        return str
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function slugifyId(text) {
+        return (
+          String(text || '')
+            .trim()
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, '-')
+            .replace(/^-+|-+$/g, '') || `cat-${Date.now()}`
+        );
+      }
+
+      function parseTags(raw) {
+        if (!raw || typeof raw !== 'string') return [];
+        const seen = new Set();
+        const result = [];
+        raw
+          .split(',')
+          .map((t) => t.trim().toLowerCase())
+          .filter(Boolean)
+          .forEach((tag) => {
+            if (!seen.has(tag)) {
+              seen.add(tag);
+              result.push(tag);
+            }
+          });
+        return result;
+      }
+
+      function formatDuration(seconds) {
+        const total = Math.max(0, Math.floor(Number(seconds) || 0));
+        const hrs = Math.floor(total / 3600);
+        const mins = Math.floor((total % 3600) / 60);
+        const secs = total % 60;
+        const paddedSecs = secs < 10 ? `0${secs}` : `${secs}`;
+        if (hrs > 0) {
+          return `${hrs}:${mins < 10 ? `0${mins}` : `${mins}`}:${paddedSecs}`;
+        }
+        return `${mins}:${paddedSecs}`;
+      }
+
+      function formatFileSize(bytes) {
+        const size = Number(bytes) || 0;
+        if (size < 1024 * 1024) return `${Math.max(1, Math.round(size / 1024))} KB`;
+        return `${(size / (1024 * 1024)).toFixed(1)} MB`;
+      }
+
+      function levenshtein(a, b) {
+        const s = String(a || '').toLowerCase();
+        const t = String(b || '').toLowerCase();
+        const m = s.length;
+        const n = t.length;
+        if (m === 0) return n;
+        if (n === 0) return m;
+        const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+        for (let i = 0; i <= m; i += 1) dp[i][0] = i;
+        for (let j = 0; j <= n; j += 1) dp[0][j] = j;
+        for (let i = 1; i <= m; i += 1) {
+          for (let j = 1; j <= n; j += 1) {
+            const cost = s[i - 1] === t[j - 1] ? 0 : 1;
+            dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
+          }
+        }
+        return dp[m][n];
+      }
+
+      function evaluateSearchMatch(video, queryRaw) {
+        const q = String(queryRaw || '').trim().toLowerCase();
+        if (!q) return { matched: true, rank: 0, badge: '' };
+        const title = String(video.title || '').toLowerCase();
+        const tags = Array.isArray(video.tags) ? video.tags.map((t) => String(t).toLowerCase()) : [];
+        if (title === q) return { matched: true, rank: 4, badge: 'Exact title' };
+        if (title.includes(q)) return { matched: true, rank: 3, badge: 'Title match' };
+        if (tags.includes(q)) return { matched: true, rank: 2, badge: 'Exact tag' };
+        const tokens = q.split(/\s+/).filter(Boolean);
+        const isSimilar = tags.some((tag) =>
+          tokens.some((tok) => {
+            if (tag.includes(tok) || (tok.length >= 3 && tok.includes(tag))) return true;
+            const maxLen = Math.max(tag.length, tok.length);
+            if (maxLen < 3) return false;
+            return levenshtein(tag, tok) <= (maxLen <= 5 ? 1 : 2);
+          })
+        );
+        if (isSimilar) return { matched: true, rank: 1, badge: 'Similar tag' };
+        return { matched: false, rank: 0, badge: '' };
+      }
+
+      /* Application State */
+      let categories = safeGetJson(CATS_STORAGE_KEY, null);
+      if (!Array.isArray(categories) || categories.length === 0) categories = DEFAULT_CATEGORIES.slice();
+      let videos = safeGetJson(VIDEOS_STORAGE_KEY, null);
+      if (!Array.isArray(videos) || videos.length === 0) videos = DEFAULT_VIDEOS.slice();
+      let telegram = safeGetJson(TG_STORAGE_KEY, null) || { ...DEFAULT_TELEGRAM };
+      let userVotes = safeGetJson(VOTES_STORAGE_KEY, {});
+      let tgHidden = false;
+      let isAdmin = false;
+
+      let activeCategory = 'All';
+      let searchQuery = '';
+      let currentPage = 1;
+      let activePlayerVideoId = null;
+      let topRelatedVideoId = null;
+      let editingVideoId = null;
+      let deletingVideoId = null;
+      let editingCategoryOldName = null;
+
+      let pendingCoverDataUrl = '';
+      let pendingCoverFileName = '';
+      let pendingFile = null;
+      let pendingThumbnail = '';
+      let pendingDuration = '0:00';
+      let isUploading = false;
+      let activeUploadTask = null;
+      let uploadAbortController = null;
+      let uploadProgressTimer = null;
+
+      // Pre-roll 5s ad state
+      let prerollTimerId = null;
+      let prerollLoopTimerId = null;
+      let prerollLoopTick = 0;
+      let pendingVideoUrlToPlay = '';
+
+      let toastTimer = null;
+      let db = null;
+      let auth = null;
+      let storage = null;
+      let currentUser = null;
+      let hasSeeded = false;
+      const sessionObjectUrls = new Map();
+
+      /* Guarded DOM References */
+      const el = {
+        brandLogo: document.getElementById('brand-logo'),
+        videoGallerySection: document.getElementById('video-gallery-section'),
+        ageGateOverlay: document.getElementById('ageGateOverlay'),
+        ageGateConfirmCard: document.getElementById('ageGateConfirmCard'),
+        ageGateDeniedCard: document.getElementById('ageGateDeniedCard'),
+        ageGateEnterBtn: document.getElementById('ageGateEnterBtn'),
+        ageGateExitBtn: document.getElementById('ageGateExitBtn'),
+        legalModal: document.getElementById('legalModal'),
+        legalContactTgLink: document.getElementById('legalContactTgLink'),
+        syncStatusDot: document.getElementById('sync-status-dot'),
+        syncStatusText: document.getElementById('sync-status-text'),
+        desktopSearchInput: document.getElementById('desktop-search-input'),
+        desktopSearchClear: document.getElementById('desktop-search-clear'),
+        mobileSearchInput: document.getElementById('mobile-search-input'),
+        mobileSearchClear: document.getElementById('mobile-search-clear'),
+        adminAuthBtn: document.getElementById('admin-auth-btn'),
+        adminLockIcon: document.getElementById('admin-lock-icon'),
+        adminUnlockIcon: document.getElementById('admin-unlock-icon'),
+        adminAuthLabel: document.getElementById('admin-auth-label'),
+        openUploadBtn: document.getElementById('open-upload-btn'),
+        tgBanner: document.getElementById('tg-banner'),
+        tgBannerTitle: document.getElementById('tg-banner-title'),
+        tgBannerDesc: document.getElementById('tg-banner-desc'),
+        tgJoinLink: document.getElementById('tg-join-link'),
+        tgEditBtn: document.getElementById('tg-edit-btn'),
+        tgCloseBtn: document.getElementById('tg-close-btn'),
+        tgRestoreWrap: document.getElementById('tg-restore-wrap'),
+        tgRestoreBtn: document.getElementById('tg-restore-btn'),
+        categoryPills: document.getElementById('category-pills'),
+        openCategoryBtn: document.getElementById('open-category-btn'),
+        searchStatusBar: document.getElementById('search-status-bar'),
+        searchStatusText: document.getElementById('search-status-text'),
+        searchStatusClear: document.getElementById('search-status-clear'),
+        videoGrid: document.getElementById('video-grid'),
+        emptyState: document.getElementById('empty-state'),
+        emptyStateDesc: document.getElementById('empty-state-desc'),
+        paginationBar: document.getElementById('pagination-bar'),
+        pagePrevBtn: document.getElementById('page-prev-btn'),
+        pageNumbers: document.getElementById('page-numbers'),
+        pageNextBtn: document.getElementById('page-next-btn'),
+        paginationInfo: document.getElementById('pagination-info'),
+        adminModal: document.getElementById('admin-modal'),
+        adminLoginForm: document.getElementById('admin-login-form'),
+        adminEmailInput: document.getElementById('admin-email-input'),
+        adminPasswordInput: document.getElementById('admin-password-input'),
+        adminLoginError: document.getElementById('admin-login-error'),
+        adminLoginSubmit: document.getElementById('admin-login-submit'),
+        uploadModal: document.getElementById('upload-modal'),
+        uploadStepIndicator: document.getElementById('upload-step-indicator'),
+        uploadStep1: document.getElementById('upload-step-1'),
+        coverDropZone: document.getElementById('cover-drop-zone'),
+        coverFileInput: document.getElementById('cover-file-input'),
+        coverPlaceholder: document.getElementById('cover-placeholder'),
+        coverPreviewWrap: document.getElementById('cover-preview-wrap'),
+        coverPreviewImg: document.getElementById('cover-preview-img'),
+        coverFileName: document.getElementById('cover-file-name'),
+        coverError: document.getElementById('cover-error'),
+        coverRemoveBtn: document.getElementById('cover-remove-btn'),
+        uploadSkipCoverBtn: document.getElementById('upload-skip-cover-btn'),
+        uploadNextStepBtn: document.getElementById('upload-next-step-btn'),
+        uploadBackStepBtn: document.getElementById('upload-back-step-btn'),
+        coverStatusChip: document.getElementById('cover-status-chip'),
+        uploadForm: document.getElementById('upload-form'),
+        dropZone: document.getElementById('drop-zone'),
+        videoFileInput: document.getElementById('video-file-input'),
+        dropPlaceholder: document.getElementById('drop-placeholder'),
+        dropSelected: document.getElementById('drop-selected'),
+        thumbPreview: document.getElementById('thumb-preview'),
+        selectedFileName: document.getElementById('selected-file-name'),
+        selectedFileMeta: document.getElementById('selected-file-meta'),
+        uploadError: document.getElementById('upload-error'),
+        titleInput: document.getElementById('video-title-input'),
+        fontSelect: document.getElementById('video-font-select'),
+        uploadFontPreview: document.getElementById('upload-font-preview'),
+        categorySelect: document.getElementById('video-category-select'),
+        tagsInput: document.getElementById('video-tags-input'),
+        descInput: document.getElementById('video-desc-input'),
+        uploadProgressBox: document.getElementById('upload-progress-box'),
+        uploadProgressStage: document.getElementById('upload-progress-stage'),
+        uploadProgressPct: document.getElementById('upload-progress-pct'),
+        uploadProgressBar: document.getElementById('upload-progress-bar'),
+        cancelUploadBtn: document.getElementById('cancel-upload-btn'),
+        cancelSendingBtn: document.getElementById('cancel-sending-btn'),
+        submitUploadBtn: document.getElementById('submit-upload-btn'),
+        categoryModal: document.getElementById('category-modal'),
+        categoryForm: document.getElementById('category-form'),
+        newCategoryInput: document.getElementById('new-category-input'),
+        categoryError: document.getElementById('category-error'),
+        editCategoryModal: document.getElementById('editCategoryModal'),
+        editCategoryForm: document.getElementById('editCategoryForm'),
+        editCategoryNameInput: document.getElementById('editCategoryNameInput'),
+        editCategoryError: document.getElementById('editCategoryError'),
+        tgModal: document.getElementById('tg-modal'),
+        tgForm: document.getElementById('tg-form'),
+        tgTitleInput: document.getElementById('tg-title-input'),
+        tgDescInput: document.getElementById('tg-desc-input'),
+        tgLinkInput: document.getElementById('tg-link-input'),
+        playerModal: document.getElementById('player-modal'),
+        playerModalCard: document.getElementById('player-modal-card'),
+        playerVideoEl: document.getElementById('player-video-el'),
+        prerollOverlay: document.getElementById('prerollOverlay'),
+        prerollStatus: document.getElementById('prerollStatus'),
+        prerollLoopBar: document.getElementById('prerollLoopBar'),
+        skipAdBtn: document.getElementById('skipAdBtn'),
+        playerSampleBanner: document.getElementById('player-sample-banner'),
+        sampleFinishBtn: document.getElementById('sample-finish-btn'),
+        playerEndedBanner: document.getElementById('player-ended-banner'),
+        playerEndedNextTitle: document.getElementById('player-ended-next-title'),
+        playerEndedPlayBtn: document.getElementById('player-ended-play-btn'),
+        playerSkipNextBtn: document.getElementById('player-skip-next-btn'),
+        playerCategoryBadge: document.getElementById('player-category-badge'),
+        playerMatchBadge: document.getElementById('player-match-badge'),
+        playerDate: document.getElementById('player-date'),
+        playerTitle: document.getElementById('player-title'),
+        playerDescription: document.getElementById('player-description'),
+        playerLikeBtn: document.getElementById('player-like-btn'),
+        playerLikeCount: document.getElementById('player-like-count'),
+        playerDislikeBtn: document.getElementById('player-dislike-btn'),
+        playerDislikeCount: document.getElementById('player-dislike-count'),
+        playerAdminActions: document.getElementById('player-admin-actions'),
+        playerEditBtn: document.getElementById('player-edit-btn'),
+        playerDeleteBtn: document.getElementById('player-delete-btn'),
+        playerDeleteConfirm: document.getElementById('player-delete-confirm'),
+        playerDeleteCancel: document.getElementById('player-delete-cancel'),
+        playerDeleteYes: document.getElementById('player-delete-yes'),
+        playerToggleTagsBtn: document.getElementById('player-toggle-tags-btn'),
+        playerTagsList: document.getElementById('player-tags-list'),
+        playerTagsForm: document.getElementById('player-tags-form'),
+        playerTagsInput: document.getElementById('player-tags-input'),
+        playerRelatedSection: document.getElementById('playerRelatedSection'),
+        playerRelatedCount: document.getElementById('player-related-count'),
+        playerRelatedGrid: document.getElementById('player-related-grid'),
+        editModal: document.getElementById('edit-modal'),
+        editForm: document.getElementById('edit-form'),
+        editTitleInput: document.getElementById('edit-title-input'),
+        editFontSelect: document.getElementById('edit-font-select'),
+        editFontPreview: document.getElementById('edit-font-preview'),
+        editCategorySelect: document.getElementById('edit-category-select'),
+        editTagsInput: document.getElementById('edit-tags-input'),
+        editDescInput: document.getElementById('edit-desc-input'),
+        deleteModal: document.getElementById('delete-modal'),
+        deleteVideoName: document.getElementById('delete-video-name'),
+        confirmDeleteBtn: document.getElementById('confirm-delete-btn'),
+        toast: document.getElementById('toast'),
+        toastText: document.getElementById('toast-text'),
+      };
+
+      const allModals = [
+        el.adminModal,
+        el.uploadModal,
+        el.categoryModal,
+        el.editCategoryModal,
+        el.tgModal,
+        el.playerModal,
+        el.editModal,
+        el.deleteModal,
+        el.legalModal,
+      ].filter(Boolean);
+
+      /* 18+ Age Verification Gate */
+      function getAgeStatus() {
+        try { return localStorage.getItem(AGE_STORAGE_KEY); }
+        catch (_err) { return null; }
+      }
+      function setAgeStatus(val) {
+        try { localStorage.setItem(AGE_STORAGE_KEY, val); }
+        catch (_err) { /* ignore */ }
+      }
+      function applyAgeGate() {
+        if (!el.ageGateOverlay) return;
+        const status = getAgeStatus();
+        if (status === 'true') {
+          el.ageGateOverlay.classList.add('hidden');
+          if (!allModals.some((m) => !m.classList.contains('hidden'))) {
+            document.body.style.overflow = '';
+          }
+          return;
+        }
+        el.ageGateOverlay.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        if (status === 'denied') {
+          if (el.ageGateConfirmCard) el.ageGateConfirmCard.classList.add('hidden');
+          if (el.ageGateDeniedCard) el.ageGateDeniedCard.classList.remove('hidden');
+        } else {
+          if (el.ageGateConfirmCard) el.ageGateConfirmCard.classList.remove('hidden');
+          if (el.ageGateDeniedCard) el.ageGateDeniedCard.classList.add('hidden');
+        }
+      }
+
+      /* Legal Pages Modal */
+      function switchLegalTab(tabName) {
+        const target = tabName || 'about';
+        document.querySelectorAll('.legal-tab-btn').forEach((btn) => {
+          const active = btn.getAttribute('data-legal-switch') === target;
+          btn.className = `legal-tab-btn px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors ${
+            active
+              ? 'bg-[#e50914] text-white shadow shadow-[#e50914]/25'
+              : 'bg-[#141414] hover:bg-[#1b1b1b] text-neutral-300 border border-[#262626]'
+          }`;
+        });
+        document.querySelectorAll('[data-legal-panel]').forEach((panel) => {
+          panel.classList.toggle('hidden', panel.getAttribute('data-legal-panel') !== target);
+        });
+      }
+      function openLegalModal(tabName) {
+        switchLegalTab(tabName || 'about');
+        if (el.legalContactTgLink) el.legalContactTgLink.href = telegram.link || DEFAULT_TELEGRAM.link;
+        openModal(el.legalModal);
+      }
+
+      /* 5-Second Unskippable Pre-Roll Ad */
+      function cleanupPrerollAd() {
+        if (prerollTimerId) {
+          clearInterval(prerollTimerId);
+          prerollTimerId = null;
+        }
+        if (prerollLoopTimerId) {
+          clearInterval(prerollLoopTimerId);
+          prerollLoopTimerId = null;
+        }
+      }
+
+      function hidePrerollAndPlayVideo() {
+        cleanupPrerollAd();
+        if (el.prerollOverlay) el.prerollOverlay.classList.add('hidden');
+        if (el.playerVideoEl && pendingVideoUrlToPlay) {
+          if (el.playerSampleBanner) el.playerSampleBanner.classList.add('hidden');
+          el.playerVideoEl.classList.remove('hidden');
+          if (el.playerVideoEl.getAttribute('src') !== pendingVideoUrlToPlay) {
+            el.playerVideoEl.src = pendingVideoUrlToPlay;
+          }
+          const p = el.playerVideoEl.play();
+          if (p && typeof p.catch === 'function') p.catch(() => {});
+        }
+      }
+
+      function startPrerollAd(playableUrl) {
+        cleanupPrerollAd();
+        pendingVideoUrlToPlay = playableUrl || '';
+
+        if (el.playerVideoEl) {
+          try {
+            el.playerVideoEl.pause();
+            if (playableUrl) {
+              el.playerVideoEl.src = playableUrl;
+              el.playerVideoEl.classList.remove('hidden');
+              if (el.playerSampleBanner) el.playerSampleBanner.classList.add('hidden');
+            } else {
+              el.playerVideoEl.removeAttribute('src');
+              el.playerVideoEl.classList.add('hidden');
+              if (el.playerSampleBanner) el.playerSampleBanner.classList.remove('hidden');
+            }
+          } catch (_err) { /* ignore */ }
+        }
+
+        if (!el.prerollOverlay || !el.skipAdBtn) return;
+        let remaining = 5;
+        prerollLoopTick = 0;
+
+        el.prerollOverlay.classList.remove('hidden');
+        el.skipAdBtn.disabled = true;
+        el.skipAdBtn.classList.remove('ready');
+        el.skipAdBtn.textContent = `Skip Ad (${remaining}s)`;
+        if (el.prerollStatus) el.prerollStatus.textContent = `Ad playing — skip in ${remaining}s`;
+        if (el.prerollLoopBar) el.prerollLoopBar.style.width = '10%';
+
+        prerollLoopTimerId = setInterval(() => {
+          prerollLoopTick = (prerollLoopTick + 1) % 6;
+          if (el.prerollLoopBar) {
+            const pct = prerollLoopTick === 0 ? 10 : prerollLoopTick * 20;
+            el.prerollLoopBar.style.width = `${pct}%`;
+          }
+        }, 1000);
+
+        prerollTimerId = setInterval(() => {
+          remaining -= 1;
+          if (remaining > 0) {
+            if (el.skipAdBtn) el.skipAdBtn.textContent = `Skip Ad (${remaining}s)`;
+            if (el.prerollStatus) el.prerollStatus.textContent = `Ad playing — skip in ${remaining}s`;
+            return;
+          }
+          clearInterval(prerollTimerId);
+          prerollTimerId = null;
+          if (el.prerollStatus) el.prerollStatus.textContent = 'Advertisement ready to skip';
+          if (el.skipAdBtn) {
+            el.skipAdBtn.disabled = false;
+            el.skipAdBtn.classList.add('ready');
+            el.skipAdBtn.textContent = 'Skip Ad →';
+          }
+        }, 1000);
+
+        el.skipAdBtn.onclick = () => {
+          if (el.skipAdBtn.disabled) return;
+          hidePrerollAndPlayVideo();
+        };
+      }
+
+      /* Post-Video Ended / Up Next Trigger */
+      function showEndedUpNextBanner() {
+        if (el.playerRelatedSection) {
+          el.playerRelatedSection.classList.add('ring-2', 'ring-[#e50914]/60', 'bg-[#e50914]/5', 'p-3');
+        }
+        if (topRelatedVideoId && el.playerEndedBanner) {
+          const nextVid = videos.find((v) => v.id === topRelatedVideoId);
+          if (nextVid && el.playerEndedNextTitle) el.playerEndedNextTitle.textContent = nextVid.title;
+          el.playerEndedBanner.classList.remove('hidden');
+        }
+      }
+
+      /* UI Helpers */
+      function setSyncStatus(mode, label) {
+        if (!el.syncStatusDot || !el.syncStatusText) return;
+        el.syncStatusText.textContent = label;
+        el.syncStatusDot.className = 'w-1.5 h-1.5 rounded-full ';
+        if (mode === 'live') el.syncStatusDot.className += 'bg-emerald-400';
+        else if (mode === 'offline') el.syncStatusDot.className += 'bg-[#ff1e2d]';
+        else el.syncStatusDot.className += 'bg-amber-400 animate-pulse';
+      }
+
+      function applyAdminUI() {
+        if (el.adminLockIcon) el.adminLockIcon.classList.toggle('hidden', isAdmin);
+        if (el.adminUnlockIcon) el.adminUnlockIcon.classList.toggle('hidden', !isAdmin);
+        if (el.adminAuthLabel) el.adminAuthLabel.textContent = isAdmin ? 'Admin • Logout' : 'Admin';
+        if (el.openUploadBtn) el.openUploadBtn.classList.toggle('hidden', !isAdmin);
+        if (el.openCategoryBtn) el.openCategoryBtn.classList.toggle('hidden', !isAdmin);
+        if (el.tgEditBtn) el.tgEditBtn.classList.toggle('hidden', !isAdmin);
+        if (el.playerAdminActions) el.playerAdminActions.classList.toggle('hidden', !isAdmin);
+        if (el.playerToggleTagsBtn) el.playerToggleTagsBtn.classList.toggle('hidden', !isAdmin);
+        if (!isAdmin && el.playerTagsForm) el.playerTagsForm.classList.add('hidden');
+        if (!isAdmin && el.playerDeleteConfirm) el.playerDeleteConfirm.classList.add('hidden');
+        renderCategories();
+        renderVideos();
+      }
+
+      function requireAdmin() {
+        if (isAdmin) return true;
+        showToast('Admin login required');
+        return false;
+      }
+
+      function showToast(message) {
+        if (!el.toast || !el.toastText) return;
+        el.toastText.textContent = String(message || '');
+        el.toast.classList.remove('translate-y-4', 'opacity-0');
+        el.toast.classList.add('translate-y-0', 'opacity-100');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          if (el.toast) {
+            el.toast.classList.add('translate-y-4', 'opacity-0');
+            el.toast.classList.remove('translate-y-0', 'opacity-100');
+          }
+        }, 3000);
+      }
+
+      function openModal(modal) {
+        if (!modal) return;
+        modal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeModal(modal) {
+        if (!modal) return;
+        if (modal === el.uploadModal && isUploading) abortActiveUpload(false);
+        modal.classList.add('hidden');
+        if (modal === el.playerModal) {
+          cleanupPrerollAd();
+          if (el.prerollOverlay) el.prerollOverlay.classList.add('hidden');
+          if (el.playerVideoEl) {
+            try {
+              el.playerVideoEl.pause();
+              el.playerVideoEl.removeAttribute('src');
+              el.playerVideoEl.load();
+            } catch (_err) { /* ignore */ }
+          }
+          if (el.playerEndedBanner) el.playerEndedBanner.classList.add('hidden');
+          if (el.playerRelatedSection) {
+            el.playerRelatedSection.classList.remove('ring-2', 'ring-[#e50914]/60', 'bg-[#e50914]/5', 'p-3');
+          }
+          activePlayerVideoId = null;
+          pendingVideoUrlToPlay = '';
+        }
+        if (modal === el.editModal) editingVideoId = null;
+        if (modal === el.deleteModal) deletingVideoId = null;
+        if (modal === el.editCategoryModal) editingCategoryOldName = null;
+        if (getAgeStatus() === 'true' && !allModals.some((m) => !m.classList.contains('hidden'))) {
+          document.body.style.overflow = '';
+        }
+      }
+
+      /* Firebase Helpers & Init */
+      function getPublicCollection(name) {
+        return collection(db, 'artifacts', appId, 'public', 'data', name);
+      }
+      function getPublicDoc(name, id) {
+        return doc(db, 'artifacts', appId, 'public', 'data', name, id);
+      }
+
+      async function seedInitialDataIfEmpty() {
+        if (!db || !currentUser || hasSeeded) return;
+        hasSeeded = true;
+        try {
+          const videosSnap = await getDocs(getPublicCollection('videos'));
+          if (videosSnap.empty) {
+            await Promise.all(
+              DEFAULT_VIDEOS.map((vid) =>
+                setDoc(getPublicDoc('videos', vid.id), { ...vid, createdAt: serverTimestamp() })
+              )
+            );
+          }
+          const catSnap = await getDocs(getPublicCollection('categories'));
+          if (catSnap.empty) {
+            await Promise.all(
+              DEFAULT_CATEGORIES.map((name, idx) =>
+                setDoc(getPublicDoc('categories', slugifyId(name)), { name, order: idx })
+              )
+            );
+          }
+        } catch (err) {
+          console.error('Seeding error:', err);
+        }
+      }
+
+      function attachRealtimeListeners() {
+        if (!db || !currentUser) return;
+        onSnapshot(
+          getPublicCollection('videos'),
+          (snapshot) => {
+            const list = [];
+            snapshot.forEach((docSnap) => {
+              const d = docSnap.data() || {};
+              list.push({
+                id: docSnap.id,
+                title: d.title || 'Untitled Video',
+                font: ALLOWED_FONTS.includes(d.font) ? d.font : 'Inter',
+                category: d.category || 'Romance',
+                tags: Array.isArray(d.tags) ? d.tags : [],
+                description: d.description || '',
+                date: d.date || '',
+                duration: d.duration || '0:00',
+                likes: Math.max(0, Number(d.likes) || 0),
+                dislikes: Math.max(0, Number(d.dislikes) || 0),
+                thumbnail: d.thumbnail || '',
+                videoUrl: d.videoUrl || '',
+                storagePath: d.storagePath || '',
+                posterClass: d.posterClass || 'poster-1',
+                isSample: Boolean(d.isSample),
+                createdAtMs: Number(d.createdAtMs) || 0,
+              });
+            });
+            list.sort((a, b) => b.createdAtMs - a.createdAtMs);
+            videos = list;
+            safeSetJson(VIDEOS_STORAGE_KEY, videos);
+            setSyncStatus('live', 'Live • Shared');
+            renderVideos();
+            if (activePlayerVideoId) {
+              const activeVid = videos.find((v) => v.id === activePlayerVideoId);
+              if (activeVid) updatePlayerVoteUI(activeVid);
+            }
+          },
+          (err) => {
+            console.error('Videos listener error:', err);
+            setSyncStatus('offline', 'Offline • Local');
+          }
+        );
+
+        onSnapshot(
+          getPublicCollection('categories'),
+          (snapshot) => {
+            if (!snapshot.empty) {
+              const loaded = [];
+              snapshot.forEach((docSnap) => {
+                const d = docSnap.data() || {};
+                if (d.name) loaded.push({ name: d.name, order: Number(d.order) || 999 });
+              });
+              loaded.sort((a, b) => a.order - b.order || a.name.localeCompare(b.name));
+              categories = loaded.map((item) => item.name);
+            } else {
+              categories = DEFAULT_CATEGORIES.slice();
+            }
+            safeSetJson(CATS_STORAGE_KEY, categories);
+            renderCategories();
+          },
+          (err) => console.error('Categories listener error:', err)
+        );
+
+        onSnapshot(
+          getPublicDoc('settings', 'telegram'),
+          (docSnap) => {
+            if (docSnap.exists()) {
+              const d = docSnap.data() || {};
+              telegram = {
+                title: d.title || DEFAULT_TELEGRAM.title,
+                desc: d.desc || DEFAULT_TELEGRAM.desc,
+                link: d.link || DEFAULT_TELEGRAM.link,
+              };
+            } else {
+              telegram = { ...DEFAULT_TELEGRAM };
+            }
+            safeSetJson(TG_STORAGE_KEY, telegram);
+            renderTelegramBanner();
+          },
+          (err) => console.error('Telegram listener error:', err)
+        );
+      }
+
+      async function initFirebase() {
+        if (!firebaseConfig) {
+          setSyncStatus('offline', 'Offline • Local');
+          renderTelegramBanner();
+          renderCategories();
+          applyAdminUI();
+          return;
+        }
+        try {
+          const app = initializeApp(firebaseConfig);
+          auth = getAuth(app);
+          db = getFirestore(app);
+          try { storage = getStorage(app); } catch (_err) { storage = null; }
+
+          if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+            await signInWithCustomToken(auth, __initial_auth_token);
+          } else {
+            await signInAnonymously(auth);
+          }
+
+          onAuthStateChanged(auth, (user) => {
+            currentUser = user;
+            isAdmin = Boolean(user && !user.isAnonymous && user.email);
+            applyAdminUI();
+          });
+
+          currentUser = auth.currentUser;
+          if (!currentUser) {
+            setSyncStatus('offline', 'Offline • Local');
+            return;
+          }
+
+          await seedInitialDataIfEmpty();
+          attachRealtimeListeners();
+        } catch (err) {
+          console.error('Firebase init error:', err);
+          setSyncStatus('offline', 'Offline • Local');
+          showToast('Running offline (cloud sync unavailable)');
+        }
+      }
+
+      /* Telegram, Categories, Search, Pagination & Grid */
+      function renderTelegramBanner() {
+        if (el.tgBannerTitle) el.tgBannerTitle.textContent = telegram.title || DEFAULT_TELEGRAM.title;
+        if (el.tgBannerDesc) el.tgBannerDesc.textContent = telegram.desc || DEFAULT_TELEGRAM.desc;
+        if (el.tgJoinLink) el.tgJoinLink.href = telegram.link || DEFAULT_TELEGRAM.link;
+        if (el.legalContactTgLink) el.legalContactTgLink.href = telegram.link || DEFAULT_TELEGRAM.link;
+        if (el.tgBanner) el.tgBanner.classList.toggle('hidden', tgHidden);
+        if (el.tgRestoreWrap) el.tgRestoreWrap.classList.toggle('hidden', !tgHidden);
+      }
+
+      function renderCategories() {
+        const list = ['All', ...categories];
+        if (el.categoryPills) {
+          el.categoryPills.innerHTML = list
+            .map((cat) => {
+              const active = cat === activeCategory;
+              const cls = active
+                ? 'bg-[#e50914] text-white border-[#e50914] shadow-md shadow-[#e50914]/25'
+                : 'bg-[#141414] hover:bg-[#1b1b1b] text-neutral-300 border-[#262626]';
+              const editIcon =
+                isAdmin && cat !== 'All'
+                  ? `<button type="button" data-edit-category="${escapeHtml(cat)}" title="Edit category name" aria-label="Edit ${escapeHtml(cat)} category name" class="admin-only p-1 rounded-full ${active ? 'hover:bg-white/20 text-white/90 hover:text-white' : 'hover:bg-[#262626] text-neutral-400 hover:text-[#ff1e2d]'} transition-colors flex-shrink-0">
+                      <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+                      </svg>
+                    </button>`
+                  : '';
+              return `<div class="inline-flex items-center rounded-full border text-xs font-semibold whitespace-nowrap transition-colors ${cls} ${editIcon ? 'pl-4 pr-1.5 py-1 gap-1' : 'px-4 py-2'}">
+                <button type="button" data-category="${escapeHtml(cat)}" class="focus:outline-none">${escapeHtml(cat)}</button>
+                ${editIcon}
+              </div>`;
+            })
+            .join('');
+
+          el.categoryPills.querySelectorAll('[data-category]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              activeCategory = btn.getAttribute('data-category') || 'All';
+              currentPage = 1;
+              renderCategories();
+              renderVideos();
+            });
+          });
+          el.categoryPills.querySelectorAll('[data-edit-category]').forEach((btn) => {
+            btn.addEventListener('click', (e) => {
+              e.stopPropagation();
+              openEditCategoryModal(btn.getAttribute('data-edit-category') || '');
+            });
+          });
+        }
+
+        const optionsHtml = categories
+          .map((cat) => `<option value="${escapeHtml(cat)}">${escapeHtml(cat)}</option>`)
+          .join('');
+        if (el.categorySelect) el.categorySelect.innerHTML = optionsHtml;
+        if (el.editCategorySelect) el.editCategorySelect.innerHTML = optionsHtml;
+      }
+
+      function openEditCategoryModal(oldName) {
+        if (!requireAdmin()) return;
+        if (!oldName || oldName === 'All') return;
+        editingCategoryOldName = oldName;
+        if (el.editCategoryError) {
+          el.editCategoryError.textContent = '';
+          el.editCategoryError.classList.add('hidden');
+        }
+        if (el.editCategoryNameInput) {
+          el.editCategoryNameInput.value = oldName;
+          setTimeout(() => {
+            if (el.editCategoryNameInput) {
+              el.editCategoryNameInput.focus();
+              el.editCategoryNameInput.select();
+            }
+          }, 50);
+        }
+        openModal(el.editCategoryModal);
+      }
+
+      function setSearchQuery(value) {
+        searchQuery = String(value || '');
+        if (el.desktopSearchInput && el.desktopSearchInput.value !== searchQuery) {
+          el.desktopSearchInput.value = searchQuery;
+        }
+        if (el.mobileSearchInput && el.mobileSearchInput.value !== searchQuery) {
+          el.mobileSearchInput.value = searchQuery;
+        }
+        const hasText = searchQuery.trim().length > 0;
+        if (el.desktopSearchClear) el.desktopSearchClear.classList.toggle('hidden', !hasText);
+        if (el.mobileSearchClear) el.mobileSearchClear.classList.toggle('hidden', !hasText);
+        currentPage = 1;
+        renderVideos();
+      }
+
+      function goToPage(page) {
+        currentPage = page;
+        renderVideos();
+        if (el.videoGallerySection) {
+          el.videoGallerySection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+
+      function renderPagination(totalItems, totalPages, startIndex, endIndex) {
+        if (!el.paginationBar || !el.pageNumbers || !el.paginationInfo) return;
+        el.paginationBar.classList.remove('hidden');
+        if (el.pagePrevBtn) el.pagePrevBtn.disabled = currentPage <= 1;
+        if (el.pageNextBtn) el.pageNextBtn.disabled = currentPage >= totalPages;
+        const buttons = [];
+        for (let i = 1; i <= totalPages; i += 1) {
+          const active = i === currentPage;
+          const cls = active
+            ? 'bg-[#e50914] text-white border-[#e50914] shadow shadow-[#e50914]/30'
+            : 'bg-[#141414] hover:bg-[#1b1b1b] text-neutral-300 border-[#262626]';
+          buttons.push(
+            `<button type="button" data-page-num="${i}" aria-label="Page ${i}" aria-current="${active ? 'page' : 'false'}" class="w-9 h-9 rounded-full border text-xs font-bold transition-colors ${cls}">${i}</button>`
+          );
+        }
+        el.pageNumbers.innerHTML = buttons.join('');
+        el.pageNumbers.querySelectorAll('[data-page-num]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const p = Number(btn.getAttribute('data-page-num')) || 1;
+            if (p !== currentPage) goToPage(p);
+          });
+        });
+        el.paginationInfo.textContent = `Showing ${startIndex + 1}–${endIndex} of ${totalItems} ${totalItems === 1 ? 'video' : 'videos'}`;
+      }
+
+      function updatePlayerVoteUI(video) {
+        if (!video) return;
+        const vote = userVotes[video.id] || null;
+        if (el.playerLikeCount) el.playerLikeCount.textContent = String(Math.max(0, Number(video.likes) || 0));
+        if (el.playerDislikeCount) el.playerDislikeCount.textContent = String(Math.max(0, Number(video.dislikes) || 0));
+        if (el.playerLikeBtn) {
+          el.playerLikeBtn.classList.toggle('bg-[#e50914]', vote === 'like');
+          el.playerLikeBtn.classList.toggle('text-white', vote === 'like');
+          el.playerLikeBtn.classList.toggle('text-neutral-200', vote !== 'like');
+          el.playerLikeBtn.setAttribute('aria-pressed', String(vote === 'like'));
+        }
+        if (el.playerDislikeBtn) {
+          el.playerDislikeBtn.classList.toggle('bg-[#e50914]', vote === 'dislike');
+          el.playerDislikeBtn.classList.toggle('text-white', vote === 'dislike');
+          el.playerDislikeBtn.classList.toggle('text-neutral-200', vote !== 'dislike');
+          el.playerDislikeBtn.setAttribute('aria-pressed', String(vote === 'dislike'));
+        }
+      }
+
+      async function handleVote(videoId, voteType) {
+        const video = videos.find((v) => v.id === videoId);
+        if (!video) return;
+        const prevVote = userVotes[videoId] || null;
+        let likeDelta = 0;
+        let dislikeDelta = 0;
+        let nextVote = null;
+
+        if (voteType === 'like') {
+          if (prevVote === 'like') { likeDelta = -1; nextVote = null; }
+          else { likeDelta = 1; if (prevVote === 'dislike') dislikeDelta = -1; nextVote = 'like'; }
+        } else if (voteType === 'dislike') {
+          if (prevVote === 'dislike') { dislikeDelta = -1; nextVote = null; }
+          else { dislikeDelta = 1; if (prevVote === 'like') likeDelta = -1; nextVote = 'dislike'; }
+        }
+
+        if (nextVote) userVotes[videoId] = nextVote;
+        else delete userVotes[videoId];
+        safeSetJson(VOTES_STORAGE_KEY, userVotes);
+
+        video.likes = Math.max(0, (Number(video.likes) || 0) + likeDelta);
+        video.dislikes = Math.max(0, (Number(video.dislikes) || 0) + dislikeDelta);
+        safeSetJson(VIDEOS_STORAGE_KEY, videos);
+
+        renderVideos();
+        if (activePlayerVideoId === videoId) updatePlayerVoteUI(video);
+        showToast(nextVote ? `Vote saved (${nextVote})` : 'Vote removed');
+
+        if (db && currentUser && (likeDelta !== 0 || dislikeDelta !== 0)) {
+          try {
+            const updates = {};
+            if (likeDelta !== 0) updates.likes = increment(likeDelta);
+            if (dislikeDelta !== 0) updates.dislikes = increment(dislikeDelta);
+            await updateDoc(getPublicDoc('videos', videoId), updates);
+          } catch (err) {
+            console.error('Vote sync error:', err);
+          }
+        }
+      }
+
+      function renderVideos() {
+        if (!el.videoGrid || !el.emptyState) return;
+        const q = searchQuery.trim();
+        const filtered = videos
+          .filter((v) => activeCategory === 'All' || v.category === activeCategory)
+          .map((video) => ({ video, match: evaluateSearchMatch(video, q) }))
+          .filter((item) => item.match.matched)
+          .sort((a, b) => b.match.rank - a.match.rank);
+
+        if (el.searchStatusBar && el.searchStatusText) {
+          if (q) {
+            const count = filtered.length;
+            el.searchStatusText.innerHTML = `Found <span class="font-bold text-white">${count}</span> ${count === 1 ? 'video' : 'videos'} matching &ldquo;<span class="text-[#ff1e2d] font-semibold">${escapeHtml(q)}</span>&rdquo;`;
+            el.searchStatusBar.classList.remove('hidden');
+          } else {
+            el.searchStatusBar.classList.add('hidden');
+          }
+        }
+
+        if (filtered.length === 0) {
+          el.videoGrid.innerHTML = '';
+          el.emptyState.classList.remove('hidden');
+          if (el.paginationBar) el.paginationBar.classList.add('hidden');
+          if (el.emptyStateDesc) {
+            el.emptyStateDesc.textContent = q
+              ? 'No videos matched that title or tag. Try a shorter keyword or clear your search.'
+              : 'No videos in this category yet.';
+          }
+          return;
+        }
+
+        const totalItems = filtered.length;
+        const totalPages = Math.max(1, Math.ceil(totalItems / VIDEOS_PER_PAGE));
+        if (currentPage > totalPages) currentPage = totalPages;
+        if (currentPage < 1) currentPage = 1;
+        const startIndex = (currentPage - 1) * VIDEOS_PER_PAGE;
+        const endIndex = Math.min(startIndex + VIDEOS_PER_PAGE, totalItems);
+        const pageItems = filtered.slice(startIndex, endIndex);
+
+        el.emptyState.classList.add('hidden');
+        el.videoGrid.innerHTML = pageItems
+          .map(({ video, match }) => {
+            const tags = Array.isArray(video.tags) ? video.tags : [];
+            const titleFontCss = getFontCss(video.font);
+            const thumb = video.thumbnail
+              ? `<img src="${escapeHtml(video.thumbnail)}" alt="${escapeHtml(video.title)}" class="w-full h-full object-cover" />`
+              : `<div class="w-full h-full ${escapeHtml(video.posterClass || 'poster-1')} flex items-center justify-center"><svg class="w-10 h-10 text-white/25" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></div>`;
+            const badge = match.badge
+              ? `<span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-md bg-[#e50914] text-white text-[10px] font-bold uppercase tracking-wide shadow">${escapeHtml(match.badge)}</span>`
+              : '';
+            const adminBtns = isAdmin
+              ? `<div class="flex items-center gap-1 flex-shrink-0">
+                  <button type="button" data-edit-id="${escapeHtml(video.id)}" title="Edit video" aria-label="Edit video" class="p-1.5 rounded-full bg-[#1b1b1b] hover:bg-[#262626] border border-[#262626] text-neutral-300 hover:text-white transition-colors">
+                    <svg class="w-3.5 h-3.5 text-[#ff1e2d]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" /></svg>
+                  </button>
+                  <button type="button" data-delete-id="${escapeHtml(video.id)}" title="Delete video" aria-label="Delete video" class="p-1.5 rounded-full bg-[#1b1b1b] hover:bg-[#e50914] border border-[#262626] text-neutral-300 hover:text-white transition-colors">
+                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+                  </button>
+                </div>`
+              : '';
+            const tagsHtml = tags
+              .map((tag) => `<button type="button" data-tag-chip="${escapeHtml(tag)}" class="px-2 py-0.5 rounded-md bg-[#1b1b1b] hover:bg-[#e50914]/20 border border-[#262626] hover:border-[#e50914]/50 text-[11px] text-neutral-300 hover:text-white transition-colors">#${escapeHtml(tag)}</button>`)
+              .join('');
+            const vote = userVotes[video.id] || null;
+            const likeCls = vote === 'like'
+              ? 'bg-[#e50914] text-white border-[#e50914]'
+              : 'bg-[#1b1b1b] hover:bg-[#262626] text-neutral-300 border-[#262626]';
+            const dislikeCls = vote === 'dislike'
+              ? 'bg-[#e50914] text-white border-[#e50914]'
+              : 'bg-[#1b1b1b] hover:bg-[#262626] text-neutral-300 border-[#262626]';
+
+            return `
+              <article class="group rounded-2xl bg-[#141414] border border-[#262626] hover:border-[#e50914]/60 overflow-hidden flex flex-col transition-all duration-200 hover:-translate-y-0.5 shadow-lg">
+                <div data-open-player="${escapeHtml(video.id)}" class="relative aspect-video bg-black overflow-hidden cursor-pointer">
+                  ${thumb}
+                  ${badge}
+                  <span class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded-md bg-black/80 text-[11px] font-semibold text-white">${escapeHtml(video.duration || '0:00')}</span>
+                  <div class="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors flex items-center justify-center">
+                    <div class="w-12 h-12 rounded-full bg-[#e50914]/90 group-hover:scale-110 transition-transform flex items-center justify-center shadow-lg shadow-[#e50914]/40">
+                      <svg class="w-5 h-5 text-white ml-0.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                    </div>
+                  </div>
+                </div>
+                <div class="p-4 flex-1 flex flex-col gap-2.5">
+                  <div class="flex items-start justify-between gap-2">
+                    <h3 data-open-player="${escapeHtml(video.id)}" style="font-family: ${titleFontCss};" class="text-base font-bold text-white group-hover:text-[#ff1e2d] transition-colors line-clamp-2 cursor-pointer leading-snug">${escapeHtml(video.title)}</h3>
+                    ${adminBtns}
+                  </div>
+                  <div class="flex items-center justify-between text-xs text-neutral-400">
+                    <span class="px-2.5 py-0.5 rounded-full bg-[#e50914]/15 border border-[#e50914]/30 text-[#ff1e2d] font-semibold">${escapeHtml(video.category)}</span>
+                    <span>${escapeHtml(video.date || '')}</span>
+                  </div>
+                  <div class="flex items-center gap-1.5 pt-0.5">
+                    <button type="button" data-like-id="${escapeHtml(video.id)}" aria-label="Like video" aria-pressed="${vote === 'like'}" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border text-[11px] font-semibold transition-colors ${likeCls}">
+                      <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3" />
+                      </svg>
+                      <span>${Math.max(0, Number(video.likes) || 0)}</span>
+                    </button>
+                    <button type="button" data-dislike-id="${escapeHtml(video.id)}" aria-label="Dislike video" aria-pressed="${vote === 'dislike'}" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border text-[11px] font-semibold transition-colors ${dislikeCls}">
+                      <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3zm7-13h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17" />
+                      </svg>
+                      <span>${Math.max(0, Number(video.dislikes) || 0)}</span>
+                    </button>
+                  </div>
+                  ${tagsHtml ? `<div class="flex flex-wrap gap-1.5 pt-0.5">${tagsHtml}</div>` : ''}
+                </div>
+              </article>
+            `;
+          })
+          .join('');
+
+        el.videoGrid.querySelectorAll('[data-open-player]').forEach((n) => {
+          n.addEventListener('click', () => openPlayerModal(n.getAttribute('data-open-player')));
+        });
+        el.videoGrid.querySelectorAll('[data-like-id]').forEach((btn) => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            handleVote(btn.getAttribute('data-like-id'), 'like');
+          });
+        });
+        el.videoGrid.querySelectorAll('[data-dislike-id]').forEach((btn) => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            handleVote(btn.getAttribute('data-dislike-id'), 'dislike');
+          });
+        });
+        el.videoGrid.querySelectorAll('[data-tag-chip]').forEach((btn) => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            activeCategory = 'All';
+            renderCategories();
+            setSearchQuery(btn.getAttribute('data-tag-chip') || '');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        });
+        el.videoGrid.querySelectorAll('[data-edit-id]').forEach((btn) => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            openEditModal(btn.getAttribute('data-edit-id'));
+          });
+        });
+        el.videoGrid.querySelectorAll('[data-delete-id]').forEach((btn) => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            openDeleteModal(btn.getAttribute('data-delete-id'));
+          });
+        });
+
+        renderPagination(totalItems, totalPages, startIndex, endIndex);
+      }
+
+      /* Related Videos */
+      function getRelatedVideos(currentVideo, limit = 6) {
+        if (!currentVideo) return [];
+        const currentTags = (Array.isArray(currentVideo.tags) ? currentVideo.tags : [])
+          .map((t) => String(t).trim().toLowerCase())
+          .filter(Boolean);
+        const currentTagSet = new Set(currentTags);
+        const currentCat = String(currentVideo.category || '').trim().toLowerCase();
+        const currentWords = String(currentVideo.title || '')
+          .toLowerCase()
+          .split(/[^a-z0-9]+/)
+          .filter((w) => w.length >= 3);
+        const currentWordSet = new Set(currentWords);
+
+        return videos
+          .filter((v) => v && v.id !== currentVideo.id)
+          .map((candidate) => {
+            let score = 0;
+            let sharedTag = false;
+            let fuzzyTag = false;
+            let sameCat = false;
+            let sharedWord = false;
+            const candTags = (Array.isArray(candidate.tags) ? candidate.tags : [])
+              .map((t) => String(t).trim().toLowerCase())
+              .filter(Boolean);
+
+            candTags.forEach((tag) => {
+              if (currentTagSet.has(tag)) {
+                score += 10;
+                sharedTag = true;
+              } else if (
+                currentTags.some((ct) => {
+                  if (tag.includes(ct) || ct.includes(tag)) return true;
+                  const maxLen = Math.max(tag.length, ct.length);
+                  return maxLen >= 3 && levenshtein(tag, ct) <= (maxLen <= 5 ? 1 : 2);
+                })
+              ) {
+                score += 4;
+                fuzzyTag = true;
+              }
+            });
+
+            if (currentCat && String(candidate.category || '').trim().toLowerCase() === currentCat) {
+              score += 8;
+              sameCat = true;
+            }
+            const seenWords = new Set();
+            String(candidate.title || '')
+              .toLowerCase()
+              .split(/[^a-z0-9]+/)
+              .filter((w) => w.length >= 3)
+              .forEach((w) => {
+                if (currentWordSet.has(w) && !seenWords.has(w)) {
+                  seenWords.add(w);
+                  score += 3;
+                  sharedWord = true;
+                }
+              });
+
+            let reason = 'Recommended';
+            if (sharedTag) reason = 'Shared tag';
+            else if (sameCat) reason = 'Same category';
+            else if (fuzzyTag) reason = 'Similar tag';
+            else if (sharedWord) reason = 'Related title';
+            return { video: candidate, score, reason, createdAtMs: Number(candidate.createdAtMs) || 0 };
+          })
+          .sort((a, b) => (b.score !== a.score ? b.score - a.score : b.createdAtMs - a.createdAtMs))
+          .slice(0, limit);
+      }
+
+      function renderRelatedVideos(currentVideo) {
+        if (!el.playerRelatedSection || !el.playerRelatedGrid) return;
+        const related = getRelatedVideos(currentVideo, 6);
+        topRelatedVideoId = related.length ? related[0].video.id : null;
+        if (el.playerRelatedCount) {
+          el.playerRelatedCount.textContent = related.length ? `Up next (${related.length})` : '';
+        }
+        if (!related.length) {
+          el.playerRelatedGrid.innerHTML = '<p class="text-xs text-neutral-500 col-span-full py-2">No other videos available yet.</p>';
+          return;
+        }
+        el.playerRelatedGrid.innerHTML = related
+          .map(({ video, reason }) => {
+            const titleFontCss = getFontCss(video.font);
+            const thumb = video.thumbnail
+              ? `<img src="${escapeHtml(video.thumbnail)}" alt="${escapeHtml(video.title)}" class="w-full h-full object-cover" />`
+              : `<div class="w-full h-full ${escapeHtml(video.posterClass || 'poster-1')} flex items-center justify-center"><svg class="w-7 h-7 text-white/25" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></div>`;
+            const badgeCls =
+              reason === 'Shared tag' || reason === 'Same category'
+                ? 'bg-[#e50914]/90 text-white'
+                : 'bg-black/75 text-neutral-200 border border-white/15';
+            return `
+              <button type="button" data-related-video-id="${escapeHtml(video.id)}" class="group text-left rounded-xl bg-[#0d0d0d] hover:bg-[#1b1b1b] border border-[#262626] hover:border-[#e50914]/60 overflow-hidden flex flex-col transition-all duration-200">
+                <div class="relative aspect-video w-full bg-black overflow-hidden">
+                  ${thumb}
+                  <span class="absolute top-1.5 left-1.5 px-2 py-0.5 rounded-md text-[10px] font-bold tracking-wide ${badgeCls}">${escapeHtml(reason)}</span>
+                  <span class="absolute bottom-1.5 right-1.5 px-1.5 py-0.5 rounded bg-black/80 text-[10px] font-semibold text-white">${escapeHtml(video.duration || '0:00')}</span>
+                  <div class="absolute inset-0 bg-black/15 group-hover:bg-black/35 transition-colors flex items-center justify-center">
+                    <div class="w-9 h-9 rounded-full bg-[#e50914]/90 opacity-90 group-hover:scale-110 transition-transform flex items-center justify-center shadow-md shadow-[#e50914]/40">
+                      <svg class="w-4 h-4 text-white ml-0.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                    </div>
+                  </div>
+                </div>
+                <div class="p-2.5 flex-1 flex flex-col gap-1.5">
+                  <p style="font-family: ${titleFontCss};" class="text-xs font-bold text-white group-hover:text-[#ff1e2d] transition-colors line-clamp-2 leading-snug">${escapeHtml(video.title)}</p>
+                  <div class="mt-auto">
+                    <span class="inline-block px-2 py-0.5 rounded-full bg-[#e50914]/15 border border-[#e50914]/30 text-[10px] font-semibold text-[#ff1e2d]">${escapeHtml(video.category)}</span>
+                  </div>
+                </div>
+              </button>
+            `;
+          })
+          .join('');
+        el.playerRelatedGrid.querySelectorAll('[data-related-video-id]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const targetId = btn.getAttribute('data-related-video-id');
+            if (targetId) openPlayerModal(targetId);
+          });
+        });
+      }
+
+      /* Player, Edit, Delete & 2-Step Upload */
+      function renderPlayerTags(video) {
+        if (!el.playerTagsList) return;
+        const tags = Array.isArray(video.tags) ? video.tags : [];
+        if (!tags.length) {
+          el.playerTagsList.innerHTML = '<span class="text-xs text-neutral-500">No tags yet.</span>';
+          return;
+        }
+        el.playerTagsList.innerHTML = tags
+          .map((tag) => `<button type="button" data-player-tag="${escapeHtml(tag)}" class="px-2.5 py-1 rounded-full bg-[#1b1b1b] hover:bg-[#e50914]/20 border border-[#262626] text-xs text-neutral-200 transition-colors">#${escapeHtml(tag)}</button>`)
+          .join('');
+        el.playerTagsList.querySelectorAll('[data-player-tag]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const tag = btn.getAttribute('data-player-tag') || '';
+            closeModal(el.playerModal);
+            activeCategory = 'All';
+            renderCategories();
+            setSearchQuery(tag);
+          });
+        });
+      }
+
+      function openPlayerModal(videoId, skipPreroll = false) {
+        const video = videos.find((v) => v.id === videoId);
+        if (!video) return;
+        cleanupPrerollAd();
+        activePlayerVideoId = video.id;
+        if (el.playerDeleteConfirm) el.playerDeleteConfirm.classList.add('hidden');
+        if (el.playerTagsForm) el.playerTagsForm.classList.add('hidden');
+        if (el.playerEndedBanner) el.playerEndedBanner.classList.add('hidden');
+        if (el.playerRelatedSection) {
+          el.playerRelatedSection.classList.remove('ring-2', 'ring-[#e50914]/60', 'bg-[#e50914]/5', 'p-3');
+        }
+        if (el.playerAdminActions) el.playerAdminActions.classList.toggle('hidden', !isAdmin);
+        if (el.playerToggleTagsBtn) el.playerToggleTagsBtn.classList.toggle('hidden', !isAdmin);
+
+        const match = evaluateSearchMatch(video, searchQuery);
+        if (el.playerTitle) {
+          el.playerTitle.textContent = video.title || '';
+          el.playerTitle.style.fontFamily = getFontCss(video.font);
+        }
+        if (el.playerCategoryBadge) el.playerCategoryBadge.textContent = video.category || '';
+        if (el.playerDate) el.playerDate.textContent = video.date || '';
+        if (el.playerMatchBadge) {
+          el.playerMatchBadge.textContent = match.badge || '';
+          el.playerMatchBadge.classList.toggle('hidden', !match.badge);
+        }
+        if (el.playerDescription) {
+          el.playerDescription.textContent = video.description || '';
+          el.playerDescription.classList.toggle('hidden', !video.description);
+        }
+        if (el.playerTagsInput) {
+          el.playerTagsInput.value = (Array.isArray(video.tags) ? video.tags : []).join(', ');
+        }
+
+        const playableUrl = video.videoUrl || sessionObjectUrls.get(video.id) || '';
+        updatePlayerVoteUI(video);
+        renderPlayerTags(video);
+        renderRelatedVideos(video);
+        openModal(el.playerModal);
+
+        if (skipPreroll) {
+          pendingVideoUrlToPlay = playableUrl;
+          hidePrerollAndPlayVideo();
+        } else {
+          startPrerollAd(playableUrl);
+        }
+
+        if (el.playerModalCard && typeof el.playerModalCard.scrollTo === 'function') {
+          el.playerModalCard.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }
+
+      function openEditModal(videoId) {
+        if (!requireAdmin()) return;
+        const video = videos.find((v) => v.id === videoId);
+        if (!video) return;
+        editingVideoId = video.id;
+        renderCategories();
+        const f = ALLOWED_FONTS.includes(video.font) ? video.font : 'Inter';
+        if (el.editTitleInput) el.editTitleInput.value = video.title || '';
+        if (el.editFontSelect) el.editFontSelect.value = f;
+        if (el.editFontPreview) {
+          el.editFontPreview.style.fontFamily = getFontCss(f);
+          el.editFontPreview.textContent = video.title || 'Video Title Preview';
+        }
+        if (el.editCategorySelect) el.editCategorySelect.value = video.category || categories[0] || 'Romance';
+        if (el.editTagsInput) el.editTagsInput.value = (Array.isArray(video.tags) ? video.tags : []).join(', ');
+        if (el.editDescInput) el.editDescInput.value = video.description || '';
+        openModal(el.editModal);
+      }
+
+      function openDeleteModal(videoId) {
+        if (!requireAdmin()) return;
+        const video = videos.find((v) => v.id === videoId);
+        if (!video) return;
+        deletingVideoId = video.id;
+        if (el.deleteVideoName) el.deleteVideoName.textContent = `"${video.title}"`;
+        openModal(el.deleteModal);
+      }
+
+      async function deleteVideoById(videoId) {
+        if (!requireAdmin()) return;
+        const video = videos.find((v) => v.id === videoId);
+        if (!video) return;
+        const localUrl = sessionObjectUrls.get(videoId);
+        if (localUrl) {
+          try { URL.revokeObjectURL(localUrl); } catch (_err) { /* ignore */ }
+          sessionObjectUrls.delete(videoId);
+        }
+        if (storage && video.storagePath) {
+          try { await deleteObject(storageRef(storage, video.storagePath)); } catch (_err) { /* ignore */ }
+        }
+        if (db && currentUser) {
+          try { await deleteDoc(getPublicDoc('videos', videoId)); }
+          catch (err) { console.error('Delete error:', err); showToast('Failed to delete video'); return; }
+        } else {
+          videos = videos.filter((v) => v.id !== videoId);
+          safeSetJson(VIDEOS_STORAGE_KEY, videos);
+          renderVideos();
+        }
+        if (activePlayerVideoId === videoId) closeModal(el.playerModal);
+        showToast('Video deleted');
+      }
+
+      function goToUploadStep(step) {
+        if (step === 1) {
+          if (el.uploadStep1) el.uploadStep1.classList.remove('hidden');
+          if (el.uploadForm) el.uploadForm.classList.add('hidden');
+          if (el.uploadStepIndicator) el.uploadStepIndicator.textContent = 'Step 1 of 2 • Cover Picture (Optional)';
+        } else {
+          if (el.uploadStep1) el.uploadStep1.classList.add('hidden');
+          if (el.uploadForm) el.uploadForm.classList.remove('hidden');
+          if (el.uploadStepIndicator) el.uploadStepIndicator.textContent = 'Step 2 of 2 • Video Details & Upload';
+          if (el.coverStatusChip) {
+            el.coverStatusChip.textContent = pendingCoverDataUrl ? 'Custom cover attached' : 'Auto-thumbnail';
+          }
+        }
+      }
+
+      function resetCoverSelection() {
+        pendingCoverDataUrl = '';
+        pendingCoverFileName = '';
+        if (el.coverFileInput) el.coverFileInput.value = '';
+        if (el.coverPlaceholder) el.coverPlaceholder.classList.remove('hidden');
+        if (el.coverPreviewWrap) el.coverPreviewWrap.classList.add('hidden');
+        if (el.coverPreviewImg) el.coverPreviewImg.removeAttribute('src');
+        if (el.coverRemoveBtn) el.coverRemoveBtn.classList.add('hidden');
+        if (el.coverError) el.coverError.classList.add('hidden');
+      }
+
+      function handleSelectedCover(file) {
+        if (!file) return;
+        if (!file.type || !file.type.startsWith('image/')) {
+          if (el.coverError) {
+            el.coverError.textContent = 'Please select a valid image file (JPG, PNG, WebP).';
+            el.coverError.classList.remove('hidden');
+          }
+          return;
+        }
+        if (el.coverError) el.coverError.classList.add('hidden');
+        const reader = new FileReader();
+        reader.onload = () => {
+          pendingCoverDataUrl = typeof reader.result === 'string' ? reader.result : '';
+          pendingCoverFileName = file.name || 'cover.jpg';
+          if (el.coverPlaceholder) el.coverPlaceholder.classList.add('hidden');
+          if (el.coverPreviewWrap) el.coverPreviewWrap.classList.remove('hidden');
+          if (el.coverPreviewImg && pendingCoverDataUrl) el.coverPreviewImg.src = pendingCoverDataUrl;
+          if (el.coverFileName) el.coverFileName.textContent = pendingCoverFileName;
+          if (el.coverRemoveBtn) el.coverRemoveBtn.classList.remove('hidden');
+        };
+        reader.onerror = () => {
+          if (el.coverError) {
+            el.coverError.textContent = 'Could not read that image. Try another file.';
+            el.coverError.classList.remove('hidden');
+          }
+        };
+        reader.readAsDataURL(file);
+      }
+
+      function resetUploadForm() {
+        resetCoverSelection();
+        pendingFile = null;
+        pendingThumbnail = '';
+        pendingDuration = '0:00';
+        isUploading = false;
+        activeUploadTask = null;
+        uploadAbortController = null;
+        if (uploadProgressTimer) { clearInterval(uploadProgressTimer); uploadProgressTimer = null; }
+        if (el.uploadForm) el.uploadForm.reset();
+        if (el.videoFileInput) el.videoFileInput.value = '';
+        if (el.fontSelect) el.fontSelect.value = 'Inter';
+        if (el.uploadFontPreview) {
+          el.uploadFontPreview.style.fontFamily = getFontCss('Inter');
+          el.uploadFontPreview.textContent = 'Your Video Title Preview';
+        }
+        if (el.dropPlaceholder) el.dropPlaceholder.classList.remove('hidden');
+        if (el.dropSelected) el.dropSelected.classList.add('hidden');
+        if (el.thumbPreview) { el.thumbPreview.classList.add('hidden'); el.thumbPreview.removeAttribute('src'); }
+        if (el.uploadError) el.uploadError.classList.add('hidden');
+        if (el.uploadProgressBox) el.uploadProgressBox.classList.add('hidden');
+        if (el.uploadProgressBar) el.uploadProgressBar.style.width = '0%';
+        if (el.uploadProgressPct) el.uploadProgressPct.textContent = '0%';
+        if (el.cancelUploadBtn) el.cancelUploadBtn.classList.remove('hidden');
+        if (el.submitUploadBtn) el.submitUploadBtn.classList.remove('hidden');
+        if (el.cancelSendingBtn) el.cancelSendingBtn.classList.add('hidden');
+        goToUploadStep(1);
+      }
+
+      function abortActiveUpload(silent) {
+        if (activeUploadTask) {
+          try { activeUploadTask.cancel(); } catch (_err) { /* ignore */ }
+          activeUploadTask = null;
+        }
+        if (uploadAbortController) { uploadAbortController.abort(); uploadAbortController = null; }
+        if (uploadProgressTimer) { clearInterval(uploadProgressTimer); uploadProgressTimer = null; }
+        resetUploadForm();
+        if (!silent) showToast('Upload canceled');
+      }
+
+      function handleSelectedFile(file) {
+        if (!file) return;
+        if (!file.type || !file.type.startsWith('video/')) {
+          if (el.uploadError) {
+            el.uploadError.textContent = 'Please select a valid video file (MP4, WebM, MOV).';
+            el.uploadError.classList.remove('hidden');
+          }
+          return;
+        }
+        if (el.uploadError) el.uploadError.classList.add('hidden');
+        pendingFile = file;
+        pendingThumbnail = '';
+        pendingDuration = '0:00';
+        if (el.dropPlaceholder) el.dropPlaceholder.classList.add('hidden');
+        if (el.dropSelected) el.dropSelected.classList.remove('hidden');
+        if (el.selectedFileName) el.selectedFileName.textContent = file.name;
+        if (el.selectedFileMeta) el.selectedFileMeta.textContent = `${formatFileSize(file.size)} • Ready`;
+        if (el.titleInput && !el.titleInput.value.trim()) {
+          el.titleInput.value = file.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ');
+          if (el.uploadFontPreview) el.uploadFontPreview.textContent = el.titleInput.value;
+        }
+        try {
+          const tempUrl = URL.createObjectURL(file);
+          const probe = document.createElement('video');
+          probe.preload = 'metadata';
+          probe.muted = true;
+          probe.playsInline = true;
+          probe.src = tempUrl;
+          const cleanup = () => { try { URL.revokeObjectURL(tempUrl); } catch (_e) { /* ignore */ } };
+          probe.onloadedmetadata = () => {
+            pendingDuration = formatDuration(probe.duration);
+            if (el.selectedFileMeta) el.selectedFileMeta.textContent = `${formatFileSize(file.size)} • ${pendingDuration}`;
+            try { probe.currentTime = Math.min(1, (probe.duration || 0) / 2); } catch (_e) { cleanup(); }
+          };
+          probe.onseeked = () => {
+            try {
+              const canvas = document.createElement('canvas');
+              canvas.width = 320;
+              canvas.height = 180;
+              const ctx = canvas.getContext('2d');
+              if (ctx) {
+                ctx.drawImage(probe, 0, 0, canvas.width, canvas.height);
+                pendingThumbnail = canvas.toDataURL('image/jpeg', 0.7);
+                if (el.thumbPreview) {
+                  el.thumbPreview.src = pendingCoverDataUrl || pendingThumbnail;
+                  el.thumbPreview.classList.remove('hidden');
+                }
+              }
+            } catch (_e) { /* ignore */ } finally { cleanup(); }
+          };
+          probe.onerror = cleanup;
+        } catch (_err) { /* ignore */ }
+      }
+
+      /* Event Bindings */
+      if (el.brandLogo) {
+        el.brandLogo.addEventListener('click', (e) => {
+          e.preventDefault();
+          activeCategory = 'All';
+          currentPage = 1;
+          renderCategories();
+          setSearchQuery('');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+      if (el.pagePrevBtn) el.pagePrevBtn.addEventListener('click', () => { if (currentPage > 1) goToPage(currentPage - 1); });
+      if (el.pageNextBtn) el.pageNextBtn.addEventListener('click', () => goToPage(currentPage + 1));
+      if (el.desktopSearchInput) el.desktopSearchInput.addEventListener('input', (e) => setSearchQuery(e.target.value));
+      if (el.mobileSearchInput) el.mobileSearchInput.addEventListener('input', (e) => setSearchQuery(e.target.value));
+      if (el.desktopSearchClear) el.desktopSearchClear.addEventListener('click', () => setSearchQuery(''));
+      if (el.mobileSearchClear) el.mobileSearchClear.addEventListener('click', () => setSearchQuery(''));
+      if (el.searchStatusClear) el.searchStatusClear.addEventListener('click', () => setSearchQuery(''));
+
+      if (el.sampleFinishBtn) {
+        el.sampleFinishBtn.addEventListener('click', () => {
+          if (topRelatedVideoId) openPlayerModal(topRelatedVideoId);
+          else showEndedUpNextBanner();
+        });
+      }
+
+      if (el.fontSelect && el.uploadFontPreview) {
+        el.fontSelect.addEventListener('change', () => {
+          el.uploadFontPreview.style.fontFamily = getFontCss(el.fontSelect.value);
+        });
+      }
+      if (el.titleInput && el.uploadFontPreview) {
+        el.titleInput.addEventListener('input', () => {
+          el.uploadFontPreview.textContent = el.titleInput.value.trim() || 'Your Video Title Preview';
+        });
+      }
+      if (el.editFontSelect && el.editFontPreview) {
+        el.editFontSelect.addEventListener('change', () => {
+          el.editFontPreview.style.fontFamily = getFontCss(el.editFontSelect.value);
+        });
+      }
+      if (el.editTitleInput && el.editFontPreview) {
+        el.editTitleInput.addEventListener('input', () => {
+          el.editFontPreview.textContent = el.editTitleInput.value.trim() || 'Video Title Preview';
+        });
+      }
+
+      if (el.coverFileInput) {
+        el.coverFileInput.addEventListener('change', (e) => {
+          const f = e.target && e.target.files ? e.target.files[0] : null;
+          if (f) handleSelectedCover(f);
+        });
+      }
+      if (el.coverDropZone) {
+        el.coverDropZone.addEventListener('dragover', (e) => { e.preventDefault(); el.coverDropZone.classList.add('border-[#e50914]'); });
+        el.coverDropZone.addEventListener('dragleave', () => el.coverDropZone.classList.remove('border-[#e50914]'));
+        el.coverDropZone.addEventListener('drop', (e) => {
+          e.preventDefault();
+          el.coverDropZone.classList.remove('border-[#e50914]');
+          const f = e.dataTransfer && e.dataTransfer.files ? e.dataTransfer.files[0] : null;
+          if (f) handleSelectedCover(f);
+        });
+      }
+      if (el.coverRemoveBtn) el.coverRemoveBtn.addEventListener('click', resetCoverSelection);
+      if (el.uploadSkipCoverBtn) {
+        el.uploadSkipCoverBtn.addEventListener('click', () => {
+          resetCoverSelection();
+          goToUploadStep(2);
+        });
+      }
+      if (el.uploadNextStepBtn) el.uploadNextStepBtn.addEventListener('click', () => goToUploadStep(2));
+      if (el.uploadBackStepBtn) el.uploadBackStepBtn.addEventListener('click', () => goToUploadStep(1));
+
+      if (el.videoFileInput) {
+        el.videoFileInput.addEventListener('change', (e) => {
+          const f = e.target && e.target.files ? e.target.files[0] : null;
+          if (f) handleSelectedFile(f);
+        });
+      }
+
+      if (el.adminAuthBtn) {
+        el.adminAuthBtn.addEventListener('click', async () => {
+          if (isAdmin && auth) {
+            try {
+              await signOut(auth);
+              await signInAnonymously(auth);
+              showToast('Signed out of Admin mode');
+            } catch (err) {
+              console.error('Sign out error:', err);
+              showToast('Could not sign out');
+            }
+          } else {
+            if (el.adminLoginError) el.adminLoginError.classList.add('hidden');
+            if (el.adminLoginForm) el.adminLoginForm.reset();
+            openModal(el.adminModal);
+          }
+        });
+      }
+      if (el.adminLoginForm) {
+        el.adminLoginForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          if (!auth) {
+            if (el.adminLoginError) {
+              el.adminLoginError.textContent = 'Firebase Auth is not configured in this preview.';
+              el.adminLoginError.classList.remove('hidden');
+            }
+            return;
+          }
+          const email = el.adminEmailInput ? el.adminEmailInput.value.trim() : '';
+          const pass = el.adminPasswordInput ? el.adminPasswordInput.value : '';
+          if (el.adminLoginError) el.adminLoginError.classList.add('hidden');
+          if (el.adminLoginSubmit) el.adminLoginSubmit.disabled = true;
+          try {
+            await signInWithEmailAndPassword(auth, email, pass);
+            closeModal(el.adminModal);
+            showToast('Admin login successful');
+          } catch (err) {
+            console.error('Admin login error:', err);
+            if (el.adminLoginError) {
+              el.adminLoginError.textContent = 'Invalid email or password.';
+              el.adminLoginError.classList.remove('hidden');
+            }
+          } finally {
+            if (el.adminLoginSubmit) el.adminLoginSubmit.disabled = false;
+          }
+        });
+      }
+
+      if (el.openUploadBtn) {
+        el.openUploadBtn.addEventListener('click', () => {
+          if (!requireAdmin()) return;
+          resetUploadForm();
+          renderCategories();
+          openModal(el.uploadModal);
+        });
+      }
+      if (el.openCategoryBtn) {
+        el.openCategoryBtn.addEventListener('click', () => {
+          if (!requireAdmin()) return;
+          if (el.categoryError) el.categoryError.classList.add('hidden');
+          if (el.newCategoryInput) el.newCategoryInput.value = '';
+          openModal(el.categoryModal);
+        });
+      }
+      if (el.tgEditBtn) {
+        el.tgEditBtn.addEventListener('click', () => {
+          if (!requireAdmin()) return;
+          if (el.tgTitleInput) el.tgTitleInput.value = telegram.title || DEFAULT_TELEGRAM.title;
+          if (el.tgDescInput) el.tgDescInput.value = telegram.desc || DEFAULT_TELEGRAM.desc;
+          if (el.tgLinkInput) el.tgLinkInput.value = telegram.link || DEFAULT_TELEGRAM.link;
+          openModal(el.tgModal);
+        });
+      }
+      if (el.tgCloseBtn) el.tgCloseBtn.addEventListener('click', () => { tgHidden = true; renderTelegramBanner(); });
+      if (el.tgRestoreBtn) el.tgRestoreBtn.addEventListener('click', () => { tgHidden = false; renderTelegramBanner(); });
+      if (el.tgForm) {
+        el.tgForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          if (!requireAdmin()) return;
+          const updated = {
+            title: el.tgTitleInput ? el.tgTitleInput.value.trim() : '',
+            desc: el.tgDescInput ? el.tgDescInput.value.trim() : '',
+            link: el.tgLinkInput ? el.tgLinkInput.value.trim() : '',
+          };
+          if (!updated.title || !updated.desc || !updated.link) return;
+          if (db && currentUser) {
+            try { await setDoc(getPublicDoc('settings', 'telegram'), updated); }
+            catch (err) { console.error(err); showToast('Could not save Telegram banner'); return; }
+          } else {
+            telegram = updated;
+            safeSetJson(TG_STORAGE_KEY, telegram);
+            renderTelegramBanner();
+          }
+          closeModal(el.tgModal);
+          showToast('Telegram invite updated');
+        });
+      }
+
+      if (el.categoryForm) {
+        el.categoryForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          if (!requireAdmin()) return;
+          const name = el.newCategoryInput ? el.newCategoryInput.value.trim() : '';
+          if (!name) return;
+          if (categories.some((c) => c.toLowerCase() === name.toLowerCase())) {
+            if (el.categoryError) {
+              el.categoryError.textContent = 'That category already exists.';
+              el.categoryError.classList.remove('hidden');
+            }
+            return;
+          }
+          if (db && currentUser) {
+            try { await setDoc(getPublicDoc('categories', slugifyId(name)), { name, order: categories.length }); }
+            catch (err) { console.error(err); showToast('Failed to add category'); return; }
+          } else {
+            categories.push(name);
+            safeSetJson(CATS_STORAGE_KEY, categories);
+          }
+          activeCategory = name;
+          currentPage = 1;
+          renderCategories();
+          renderVideos();
+          closeModal(el.categoryModal);
+          showToast(`Category "${name}" added`);
+        });
+      }
+
+      if (el.editCategoryForm) {
+        el.editCategoryForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          if (!isAdmin) return;
+          const oldName = editingCategoryOldName;
+          const newName = el.editCategoryNameInput ? el.editCategoryNameInput.value.trim() : '';
+          const showErr = (msg) => {
+            if (el.editCategoryError) {
+              el.editCategoryError.textContent = msg;
+              el.editCategoryError.classList.remove('hidden');
+            }
+          };
+          if (!oldName || !newName) { showErr('Please enter a valid category name.'); return; }
+          if (newName.toLowerCase() === 'all') { showErr('You cannot rename a category to "All".'); return; }
+          if (categories.some((c) => c.toLowerCase() === newName.toLowerCase() && c.toLowerCase() !== oldName.toLowerCase())) {
+            showErr('Another category with that name already exists.');
+            return;
+          }
+          if (el.editCategoryError) el.editCategoryError.classList.add('hidden');
+          if (oldName === newName) { closeModal(el.editCategoryModal); return; }
+
+          const catIndex = categories.findIndex((c) => c === oldName);
+          if (catIndex !== -1) categories[catIndex] = newName;
+          const matchingVideos = videos.filter((v) => v.category === oldName);
+          matchingVideos.forEach((v) => { v.category = newName; });
+          safeSetJson(CATS_STORAGE_KEY, categories);
+          safeSetJson(VIDEOS_STORAGE_KEY, videos);
+
+          if (db && currentUser) {
+            try {
+              const catSnap = await getDocs(getPublicCollection('categories'));
+              const catUpdates = [];
+              catSnap.forEach((docSnap) => {
+                const d = docSnap.data() || {};
+                if (d.name === oldName) {
+                  catUpdates.push(updateDoc(getPublicDoc('categories', docSnap.id), { name: newName }));
+                }
+              });
+              const vidUpdates = matchingVideos.map((v) =>
+                updateDoc(getPublicDoc('videos', v.id), { category: newName })
+              );
+              await Promise.all([...catUpdates, ...vidUpdates]);
+            } catch (err) {
+              console.error('Rename category sync error:', err);
+              showToast('Could not sync category rename to cloud');
+            }
+          }
+
+          if (activeCategory === oldName) activeCategory = newName;
+          renderCategories();
+          renderVideos();
+          closeModal(el.editCategoryModal);
+          showToast(`Category renamed to "${newName}"`);
+        });
+      }
+
+      if (el.dropZone) {
+        el.dropZone.addEventListener('dragover', (e) => { e.preventDefault(); el.dropZone.classList.add('border-[#e50914]'); });
+        el.dropZone.addEventListener('dragleave', () => el.dropZone.classList.remove('border-[#e50914]'));
+        el.dropZone.addEventListener('drop', (e) => {
+          e.preventDefault();
+          el.dropZone.classList.remove('border-[#e50914]');
+          const f = e.dataTransfer && e.dataTransfer.files ? e.dataTransfer.files[0] : null;
+          if (f) handleSelectedFile(f);
+        });
+      }
+
+      if (el.uploadForm) {
+        el.uploadForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          if (!requireAdmin() || isUploading) return;
+          const title = el.titleInput ? el.titleInput.value.trim() : '';
+          if (!title || !pendingFile) {
+            if (el.uploadError) {
+              el.uploadError.textContent = !title ? 'Please enter a video title.' : 'Please choose a video file.';
+              el.uploadError.classList.remove('hidden');
+            }
+            return;
+          }
+          const fileSnap = pendingFile;
+          const thumbSnap = pendingCoverDataUrl || pendingThumbnail || '';
+          const fontSnap = el.fontSelect && ALLOWED_FONTS.includes(el.fontSelect.value) ? el.fontSelect.value : 'Inter';
+          const durSnap = pendingDuration;
+          const catSnap = el.categorySelect ? el.categorySelect.value : categories[0] || 'Romance';
+          const tagsSnap = parseTags(el.tagsInput ? el.tagsInput.value : '');
+          const descSnap = el.descInput ? el.descInput.value.trim() : '';
+          const id = `vid-${Date.now()}`;
+          const dateStr = new Date().toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+
+          isUploading = true;
+          uploadAbortController = new AbortController();
+          const { signal } = uploadAbortController;
+          if (el.uploadError) el.uploadError.classList.add('hidden');
+          if (el.uploadProgressBox) el.uploadProgressBox.classList.remove('hidden');
+          if (el.cancelUploadBtn) el.cancelUploadBtn.classList.add('hidden');
+          if (el.submitUploadBtn) el.submitUploadBtn.classList.add('hidden');
+          if (el.cancelSendingBtn) el.cancelSendingBtn.classList.remove('hidden');
+
+          const finish = async (videoUrl, storagePath) => {
+            if (signal.aborted) return;
+            const localFallback = videoUrl ? '' : URL.createObjectURL(fileSnap);
+            if (localFallback) sessionObjectUrls.set(id, localFallback);
+            const payload = {
+              title, font: fontSnap, category: catSnap, tags: tagsSnap, description: descSnap,
+              date: dateStr, duration: durSnap || '0:00', likes: 0, dislikes: 0,
+              thumbnail: thumbSnap, videoUrl: videoUrl || '', storagePath: storagePath || '',
+              posterClass: 'poster-1', isSample: false, createdAtMs: Date.now(),
+            };
+            try {
+              if (db && currentUser) await setDoc(getPublicDoc('videos', id), { ...payload, createdAt: serverTimestamp() });
+              else {
+                videos.unshift({ id, ...payload });
+                safeSetJson(VIDEOS_STORAGE_KEY, videos);
+                renderVideos();
+              }
+              isUploading = false;
+              activeUploadTask = null;
+              uploadAbortController = null;
+              closeModal(el.uploadModal);
+              resetUploadForm();
+              activeCategory = 'All';
+              currentPage = 1;
+              renderCategories();
+              renderVideos();
+              showToast(videoUrl ? 'Video uploaded & shared!' : 'Video saved');
+            } catch (err) {
+              console.error(err);
+              resetUploadForm();
+              showToast('Could not save video metadata');
+            }
+          };
+
+          if (storage && currentUser) {
+            const path = `artifacts/${appId}/public/videos/${id}_${fileSnap.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
+            try {
+              activeUploadTask = uploadBytesResumable(storageRef(storage, path), fileSnap);
+              if (el.uploadProgressStage) el.uploadProgressStage.textContent = 'Uploading to cloud storage...';
+              activeUploadTask.on(
+                'state_changed',
+                (snap) => {
+                  const pct = snap.totalBytes ? Math.round((snap.bytesTransferred / snap.totalBytes) * 100) : 0;
+                  if (el.uploadProgressBar) el.uploadProgressBar.style.width = `${pct}%`;
+                  if (el.uploadProgressPct) el.uploadProgressPct.textContent = `${pct}%`;
+                },
+                async (err) => {
+                  if (err && err.code === 'storage/canceled') return;
+                  await finish('', '');
+                },
+                async () => {
+                  try { await finish(await getDownloadURL(activeUploadTask.snapshot.ref), path); }
+                  catch (_e) { await finish('', ''); }
+                }
+              );
+              return;
+            } catch (_err) { /* fall back below */ }
+          }
+
+          let progress = 0;
+          uploadProgressTimer = setInterval(() => {
+            if (signal.aborted) { clearInterval(uploadProgressTimer); uploadProgressTimer = null; return; }
+            progress = Math.min(100, progress + Math.floor(Math.random() * 16) + 12);
+            if (el.uploadProgressBar) el.uploadProgressBar.style.width = `${progress}%`;
+            if (el.uploadProgressPct) el.uploadProgressPct.textContent = `${progress}%`;
+            if (el.uploadProgressStage) el.uploadProgressStage.textContent = progress < 70 ? 'Processing video...' : 'Publishing...';
+            if (progress >= 100) { clearInterval(uploadProgressTimer); uploadProgressTimer = null; finish('', ''); }
+          }, 160);
+        });
+      }
+      if (el.cancelSendingBtn) el.cancelSendingBtn.addEventListener('click', () => abortActiveUpload(false));
+
+      if (el.editForm) {
+        el.editForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          if (!requireAdmin()) return;
+          const video = videos.find((v) => v.id === editingVideoId);
+          if (!video) return;
+          const updated = {
+            title: el.editTitleInput ? el.editTitleInput.value.trim() : '',
+            font: el.editFontSelect && ALLOWED_FONTS.includes(el.editFontSelect.value) ? el.editFontSelect.value : 'Inter',
+            category: el.editCategorySelect ? el.editCategorySelect.value : video.category,
+            tags: parseTags(el.editTagsInput ? el.editTagsInput.value : ''),
+            description: el.editDescInput ? el.editDescInput.value.trim() : '',
+          };
+          if (!updated.title) return;
+          if (db && currentUser) {
+            try { await updateDoc(getPublicDoc('videos', video.id), updated); }
+            catch (err) { console.error(err); showToast('Failed to update video'); return; }
+          } else {
+            Object.assign(video, updated);
+            safeSetJson(VIDEOS_STORAGE_KEY, videos);
+            renderVideos();
+          }
+          if (activePlayerVideoId === video.id) openPlayerModal(video.id, true);
+          closeModal(el.editModal);
+          showToast('Video updated');
+        });
+      }
+
+      if (el.confirmDeleteBtn) {
+        el.confirmDeleteBtn.addEventListener('click', () => {
+          const targetId = deletingVideoId;
+          closeModal(el.deleteModal);
+          deleteVideoById(targetId);
+        });
+      }
+      if (el.playerEditBtn) el.playerEditBtn.addEventListener('click', () => { if (activePlayerVideoId) openEditModal(activePlayerVideoId); });
+      if (el.playerLikeBtn) el.playerLikeBtn.addEventListener('click', () => { if (activePlayerVideoId) handleVote(activePlayerVideoId, 'like'); });
+      if (el.playerDislikeBtn) el.playerDislikeBtn.addEventListener('click', () => { if (activePlayerVideoId) handleVote(activePlayerVideoId, 'dislike'); });
+      if (el.playerDeleteBtn) el.playerDeleteBtn.addEventListener('click', () => { if (requireAdmin() && el.playerDeleteConfirm) el.playerDeleteConfirm.classList.remove('hidden'); });
+      if (el.playerDeleteCancel) el.playerDeleteCancel.addEventListener('click', () => { if (el.playerDeleteConfirm) el.playerDeleteConfirm.classList.add('hidden'); });
+      if (el.playerDeleteYes) el.playerDeleteYes.addEventListener('click', () => deleteVideoById(activePlayerVideoId));
+      if (el.playerToggleTagsBtn) el.playerToggleTagsBtn.addEventListener('click', () => { if (requireAdmin() && el.playerTagsForm) el.playerTagsForm.classList.toggle('hidden'); });
+      if (el.playerTagsForm) {
+        el.playerTagsForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          if (!requireAdmin()) return;
+          const video = videos.find((v) => v.id === activePlayerVideoId);
+          if (!video) return;
+          const updatedTags = parseTags(el.playerTagsInput ? el.playerTagsInput.value : '');
+          if (db && currentUser) {
+            try { await updateDoc(getPublicDoc('videos', video.id), { tags: updatedTags }); }
+            catch (err) { console.error(err); showToast('Failed to update tags'); return; }
+          } else {
+            video.tags = updatedTags;
+            safeSetJson(VIDEOS_STORAGE_KEY, videos);
+            renderVideos();
+          }
+          renderPlayerTags({ ...video, tags: updatedTags });
+          renderRelatedVideos({ ...video, tags: updatedTags });
+          el.playerTagsForm.classList.add('hidden');
+          showToast('Tags updated');
+        });
+      }
+
+      if (el.playerVideoEl) {
+        el.playerVideoEl.addEventListener('ended', showEndedUpNextBanner);
+        el.playerVideoEl.addEventListener('play', () => {
+          if (el.playerEndedBanner) el.playerEndedBanner.classList.add('hidden');
+        });
+      }
+      if (el.playerEndedPlayBtn) {
+        el.playerEndedPlayBtn.addEventListener('click', () => {
+          if (topRelatedVideoId) openPlayerModal(topRelatedVideoId);
+        });
+      }
+      if (el.playerSkipNextBtn) {
+        el.playerSkipNextBtn.addEventListener('click', () => {
+          if (topRelatedVideoId) openPlayerModal(topRelatedVideoId);
+        });
+      }
+
+      document.querySelectorAll('[data-close-modal]').forEach((btn) => {
+        btn.addEventListener('click', () => closeModal(document.getElementById(btn.getAttribute('data-close-modal'))));
+      });
+      if (el.ageGateEnterBtn) {
+        el.ageGateEnterBtn.addEventListener('click', () => {
+          setAgeStatus('true');
+          applyAgeGate();
+        });
+      }
+      if (el.ageGateExitBtn) {
+        el.ageGateExitBtn.addEventListener('click', () => {
+          setAgeStatus('denied');
+          cleanupPrerollAd();
+          if (el.playerVideoEl) {
+            try { el.playerVideoEl.pause(); } catch (_err) { /* ignore */ }
+          }
+          applyAgeGate();
+        });
+      }
+      document.querySelectorAll('[data-legal-tab]').forEach((btn) => {
+        btn.addEventListener('click', () => openLegalModal(btn.getAttribute('data-legal-tab')));
+      });
+      document.querySelectorAll('[data-legal-switch]').forEach((btn) => {
+        btn.addEventListener('click', () => switchLegalTab(btn.getAttribute('data-legal-switch')));
+      });
+      allModals.forEach((modal) => {
+        modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(modal); });
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') allModals.forEach((m) => { if (!m.classList.contains('hidden')) closeModal(m); });
+      });
+
+      /* Bootstrap */
+      applyAgeGate();
+      renderTelegramBanner();
+      renderCategories();
+      applyAdminUI();
+      initFirebase();
+    });
+  </script>
+</body>
+</html>
